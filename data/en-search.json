@@ -1,20 +1,158 @@
 [
-  {"title":"Home","url":"/en/index.html","excerpt":"Overview and current highlights","keywords":"home saadi berlin nonprofit"},
-  {"title":"About","url":"/en/about.html","excerpt":"Institution profile and mission","keywords":"about mission nonprofit"},
-  {"title":"Vision & Goals","url":"/en/goals.html","excerpt":"Strategic goals and values","keywords":"vision goals strategy"},
-  {"title":"Programs","url":"/en/programs.html","excerpt":"Program tracks, enrollment, and FAQ","keywords":"programs courses enrollment integration"},
-  {"title":"Fields of Activity","url":"/en/activity.html","excerpt":"Education, culture, and publications","keywords":"activity programs culture"},
-  {"title":"Education & Integration","url":"/en/education.html","excerpt":"Courses and integration support","keywords":"education integration courses"},
-  {"title":"Cultural Bridge","url":"/en/bridge.html","excerpt":"Intercultural dialogue work","keywords":"bridge dialogue culture"},
-  {"title":"Culture, Research & Publications","url":"/en/publications.html","excerpt":"Research profile and publication work","keywords":"publications research translation"},
-  {"title":"Resources","url":"/en/resources.html","excerpt":"Publications, downloads, and impact resources","keywords":"resources downloads accessibility reports"},
-  {"title":"Get Involved","url":"/en/get-involved.html","excerpt":"Volunteer, partner, and donation options","keywords":"volunteer donate partner support"},
-  {"title":"Accessibility","url":"/en/accessibility.html","excerpt":"Accessibility commitments and controls","keywords":"accessibility contrast readable large text"},
-  {"title":"Contact","url":"/en/contact.html","excerpt":"Legal details and contact information","keywords":"contact legal email"},
-  {"title":"Downloads","url":"/en/downloads.html","excerpt":"PDF resources","keywords":"downloads brochure report"},
-  {"title":"Events","url":"/en/events/index.html","excerpt":"Upcoming events","keywords":"events workshop conference salon"},
-  {"title":"News","url":"/en/news/index.html","excerpt":"Latest updates","keywords":"news updates announcements"},
-  {"title":"Welcome to 2026","url":"/en/news/2026-01-welcome.html","excerpt":"Roadmap and priorities","keywords":"welcome roadmap 2026"},
-  {"title":"Education Programs Expanded","url":"/en/news/2026-02-programs.html","excerpt":"New learning formats","keywords":"programs education workshops"},
-  {"title":"Cultural Bridge in Action","url":"/en/news/2026-02-cultural-bridge.html","excerpt":"Partner collaboration highlights","keywords":"bridge partnerships berlin"}
+  {
+    "title": "Home",
+    "url": "/en/index.html",
+    "excerpt": "Start here, Saadi, Schiller, stories, word library, and resources.",
+    "keywords": "home saadi schiller stories word library"
+  },
+  {
+    "title": "About",
+    "url": "/en/about.html",
+    "excerpt": "Institution profile and mission",
+    "keywords": "about mission nonprofit"
+  },
+  {
+    "title": "Vision & Goals",
+    "url": "/en/goals.html",
+    "excerpt": "Strategic goals and values",
+    "keywords": "vision goals strategy"
+  },
+  {
+    "title": "Programs",
+    "url": "/en/programs.html",
+    "excerpt": "Program tracks, enrollment, and FAQ",
+    "keywords": "programs courses enrollment integration"
+  },
+  {
+    "title": "Fields of Activity",
+    "url": "/en/activity.html",
+    "excerpt": "Education, culture, and publications",
+    "keywords": "activity programs culture"
+  },
+  {
+    "title": "Education & Integration",
+    "url": "/en/education.html",
+    "excerpt": "Courses and integration support",
+    "keywords": "education integration courses"
+  },
+  {
+    "title": "Cultural Bridge",
+    "url": "/en/bridge.html",
+    "excerpt": "Intercultural dialogue work",
+    "keywords": "bridge dialogue culture"
+  },
+  {
+    "title": "Culture, Research & Publications",
+    "url": "/en/publications.html",
+    "excerpt": "Research profile and publication work",
+    "keywords": "publications research translation"
+  },
+  {
+    "title": "Resources",
+    "url": "/en/resources.html",
+    "excerpt": "Publications, downloads, and impact resources",
+    "keywords": "resources downloads accessibility reports"
+  },
+  {
+    "title": "Get Involved",
+    "url": "/en/get-involved.html",
+    "excerpt": "Volunteer, partner, and financial support options",
+    "keywords": "volunteer partner support financial support"
+  },
+  {
+    "title": "Accessibility",
+    "url": "/en/accessibility.html",
+    "excerpt": "Accessibility commitments and controls",
+    "keywords": "accessibility contrast readable large text"
+  },
+  {
+    "title": "Contact",
+    "url": "/en/contact.html",
+    "excerpt": "Legal details and contact information",
+    "keywords": "contact legal email"
+  },
+  {
+    "title": "Downloads",
+    "url": "/en/downloads.html",
+    "excerpt": "Printable reading lists, stories, glossary, and comparative guides.",
+    "keywords": "downloads resources printable"
+  },
+  {
+    "title": "Events",
+    "url": "/en/events/index.html",
+    "excerpt": "Upcoming events",
+    "keywords": "events workshop conference salon"
+  },
+  {
+    "title": "News & Articles",
+    "url": "/en/news/index.html",
+    "excerpt": "News, articles, Gulistan stories, word notes, and literary history.",
+    "keywords": "news articles notes gulistan"
+  },
+  {
+    "title": "Welcome to 2026",
+    "url": "/en/news/2026-01-welcome.html",
+    "excerpt": "Roadmap and priorities",
+    "keywords": "welcome roadmap 2026"
+  },
+  {
+    "title": "Education Programs Expanded",
+    "url": "/en/news/2026-02-programs.html",
+    "excerpt": "New learning formats",
+    "keywords": "programs education workshops"
+  },
+  {
+    "title": "Cultural Bridge in Action",
+    "url": "/en/news/2026-02-cultural-bridge.html",
+    "excerpt": "Partner collaboration highlights",
+    "keywords": "bridge partnerships berlin"
+  },
+  {
+    "title": "Saadi and Ethical Literature",
+    "url": "/en/news/2026-03-saadi-ethical-literature.html",
+    "excerpt": "Saadi as a voice of ethical and educational literature",
+    "keywords": "saadi ethical literature persian"
+  },
+  {
+    "title": "Schiller and Humanistic Thought",
+    "url": "/en/news/2026-03-schiller-humanistic-thought.html",
+    "excerpt": "Schiller, aesthetic education, and human dignity",
+    "keywords": "schiller humanism literature"
+  },
+  {
+    "title": "Book Note: The Gulistan",
+    "url": "/en/news/2026-03-book-note-golestan.html",
+    "excerpt": "A brief introduction to Saadi's Gulistan",
+    "keywords": "book note summary golestan gulistan saadi"
+  },
+  {
+    "title": "Literary History: Translation as a Bridge",
+    "url": "/en/news/2026-03-literary-history-translation.html",
+    "excerpt": "Translation, cultural memory, and dialogue between languages",
+    "keywords": "literary history translation culture"
+  },
+  {
+    "title": "Weekly Note: A Line for Dialogue",
+    "url": "/en/news/2026-03-weekly-note-poetry-dialogue.html",
+    "excerpt": "A weekly note on poetry and dialogue",
+    "keywords": "weekly note quote poetry dialogue"
+  },
+  {
+    "title": "Short Stories from the Gulistan",
+    "url": "/en/news/gulistan-stories.html",
+    "excerpt": "Ten retellings inspired by Saadi's Gulistan.",
+    "keywords": "gulistan stories saadi retellings"
+  },
+  {
+    "title": "Saadi and Schiller: A Literary Dialogue",
+    "url": "/en/news/saadi-schiller-literary-dialogue.html",
+    "excerpt": "A deeper comparative guide to dignity, beauty, education, and freedom.",
+    "keywords": "saadi schiller literary dialogue"
+  },
+  {
+    "title": "Persian Word Library",
+    "url": "/en/news/persian-word-library.html",
+    "excerpt": "Thirty cultural and literary Persian words.",
+    "keywords": "persian words glossary culture"
+  }
 ]

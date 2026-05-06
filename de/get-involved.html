@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mitmachen | Saadi Institute gUG</title>
-  <meta name="description" content="Möglichkeiten zur Unterstützung des Saadi Institute durch Ehrenamt, Partnerschaften und Spenden.">
-  <link rel="canonical" href="/de/get-involved.html">
-  <link rel="alternate" hreflang="fa" href="/fa/get-involved.html">
-  <link rel="alternate" hreflang="de" href="/de/get-involved.html">
-  <link rel="alternate" hreflang="en" href="/en/get-involved.html">
-  <link rel="alternate" hreflang="x-default" href="/">
+  <title>Mitmachen | Saadi Institute</title>
+  <meta name="description" content="Möglichkeiten zur Unterstützung des Saadi Institute durch Ehrenamt, Partnerschaften und finanzielle Unterstützung.">
+  <link rel="canonical" href="get-involved.html">
+  <link rel="alternate" hreflang="fa" href="../fa/get-involved.html">
+  <link rel="alternate" hreflang="de" href="get-involved.html">
+  <link rel="alternate" hreflang="en" href="../en/get-involved.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
   <link rel="icon" href="../assets/favicon/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,20 +18,20 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Saadi Institute">
-  <meta property="og:title" content="Mitmachen | Saadi Institute gUG">
-  <meta property="og:description" content="Möglichkeiten zur Unterstützung des Saadi Institute durch Ehrenamt, Partnerschaften und Spenden.">
+  <meta property="og:title" content="Mitmachen | Saadi Institute">
+  <meta property="og:description" content="Möglichkeiten zur Unterstützung des Saadi Institute durch Ehrenamt, Partnerschaften und finanzielle Unterstützung.">
   <meta property="og:url" content="https://saadi-institute.de/de/get-involved.html">
   <meta property="og:image" content="https://saadi-institute.de/assets/images/logo-saadi-institute-new.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mitmachen | Saadi Institute gUG">
-  <meta name="twitter:description" content="Möglichkeiten zur Unterstützung des Saadi Institute durch Ehrenamt, Partnerschaften und Spenden.">
+  <meta name="twitter:title" content="Mitmachen | Saadi Institute">
+  <meta name="twitter:description" content="Möglichkeiten zur Unterstützung des Saadi Institute durch Ehrenamt, Partnerschaften und finanzielle Unterstützung.">
   <meta name="twitter:image" content="https://saadi-institute.de/assets/images/logo-saadi-institute-new.jpg">
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html"><img src="../assets/images/logo-saadi-institute-new.jpg" alt="Saadi Institute Logo"><span>Saadi Institute gUG</span></a>
+    <a class="brand" href="index.html"><img src="../assets/images/logo-saadi-institute-new.jpg" alt="Saadi Institute Logo"><span>Saadi Institute</span></a>
     <button class="nav-toggle" aria-label="Menü" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul>
@@ -67,7 +67,7 @@
           <p>Gemeinsame Workshops und öffentliche Programme mit Hochschulen, Schulen und Zivilgesellschaft.</p>
         </article>
         <article class="card">
-          <h3>Spende</h3>
+          <h3>Finanzielle Unterstützung</h3>
           <p>Unterstützung für Stipendienplätze, Community-Veranstaltungen und Lernmaterialien.</p>
         </article>
       </div>
@@ -77,13 +77,14 @@
   <section class="section-block alt-bg">
     <div class="container reveal">
       <h2>Unterstützungsoptionen</h2>
+      <p class="notice">Der Online-Upload von Zahlungsnachweisen wird bald verfügbar sein. Bitte senden Sie Ihren Zahlungsnachweis bis dahin per E-Mail an <a href="mailto:info@saadi-institute.de">info@saadi-institute.de</a>. Wenn Sie das Formular nutzen, fügen Sie den Nachweis vor dem Absenden der vorbereiteten E-Mail manuell bei.</p>
       <form class="card" data-support-form>
         <div class="grid-2">
           <div class="field">
             <label for="support-mode">Art der Unterstützung</label>
             <select id="support-mode" name="mode" required>
               <option value="">Bitte wählen</option>
-              <option value="Einmalige Spende">Einmalige Spende</option>
+              <option value="Einmalige finanzielle Unterstützung">Einmalige finanzielle Unterstützung</option>
               <option value="Monatliche Unterstützung">Monatliche Unterstützung</option>
               <option value="Institutionelle Partnerschaft">Institutionelle Partnerschaft</option>
             </select>
@@ -108,10 +109,12 @@
           <textarea id="support-message" name="message" placeholder="Wie möchten Sie sich einbringen?"></textarea>
         </div>
         <div class="field">
-          <label><input type="checkbox" name="receipt" value="yes"> Ich benötige eine Spendenbescheinigung (falls zutreffend).</label>
+          <label for="support-proof">Zahlungsnachweis (künftiger Online-Upload)</label>
+          <input id="support-proof" name="paymentProof" type="file" accept=".pdf,.jpg,.jpeg,.png" data-receipt-upload aria-describedby="support-proof-note" disabled>
+          <p id="support-proof-note" class="helper-text" data-receipt-upload-notice>Künftige Dateitypen: PDF, JPG, JPEG, PNG. Vorgeschlagene künftige Maximalgröße: 5 MB.</p>
         </div>
         <button class="btn primary" type="submit">Anfrage vorbereiten</button>
-        <p class="notice" data-support-notice></p>
+        <p class="notice" data-support-notice aria-live="polite"></p>
       </form>
       <p><strong>Direktüberweisung:</strong> IBAN DE27100101238028978730 · BIC QNTODEB2XXX</p>
     </div>
@@ -121,7 +124,7 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <strong>Saadi Institute gUG (haftungsbeschränkt)</strong><br>
+      <strong>Saadi Institute</strong><br>
       Frankfurter Allee 154, 10365 Berlin
     </div>
     <div class="footer-links">

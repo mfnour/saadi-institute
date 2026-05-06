@@ -3,13 +3,96 @@ from __future__ import annotations
 
 import re
 import sys
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = sorted(ROOT.rglob('*.html'))
 LANG_PREFIXES = ('en/', 'de/', 'fa/')
+IGNORED_PARTS = {
+    '.git',
+    '.DS_Store',
+    '__MACOSX',
+    'node_modules',
+    'vendor',
+    '.venv',
+    'dist',
+    'build',
+}
+TEXT_SUFFIXES = {'.html', '.json', '.js', '.css', '.md', '.txt', '.xml'}
+LEGAL_SUFFIX_PATTERNS = (
+    'Saadi Institute ' + 'g' + 'UG',
+    'g' + 'UG',
+    'gemeinnützige Unternehmer' + 'gesellschaft',
+    'gemeinnuet' + 'zig',
+    'haftungs' + 'beschränkt',
+    'haftungs' + 'beschraenkt',
+)
+DOWNLOAD_RE = re.compile(r'^downloads/.+-(en|de|fa)\.html$')
+SPILLOVER_TERMS = {
+    'de': (
+        'Read more', 'Read article', 'Back to', 'Back to downloads',
+        'Open resource', 'Print resource', 'Reading time',
+        'Saadi Institute · Reading list',
+        'Saadi Institute · Gulistan stories',
+        'Saadi Institute · Persian glossary',
+        'Saadi Institute · Literary bridge',
+    ),
+    'en': ('Lesezeit', 'Zurück', 'Herunterladen', 'Ressource öffnen', 'Beitrag lesen'),
+    'fa': (
+        'Read more', 'Read article', 'Back to', 'Back to downloads',
+        'Open resource', 'Print resource', 'Reading time',
+        'Lesezeit', 'Zurück', 'Herunterladen',
+        'Saadi Institute · Reading list',
+        'Saadi Institute · Gulistan stories',
+        'Saadi Institute · Persian glossary',
+        'Saadi Institute · Literary bridge',
+    ),
+}
+DOWNLOAD_LABELS = {
+    'en': ('Back to downloads', 'Print resource'),
+    'de': ('Zurück zu den Downloads', 'Ressource drucken'),
+    'fa': ('بازگشت به دانلودها', 'چاپ منبع'),
+}
+DOWNLOAD_MIN_ARTICLES = {
+    'gulistan-stories': 13,
+    'persian-words-glossary': 31,
+    'saadi-reading-list': 8,
+    'saadi-schiller-literary-bridge': 11,
+}
+
+
+def iter_html_files() -> list[Path]:
+    files: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [
+            dirname for dirname in dirnames
+            if dirname not in IGNORED_PARTS and not dirname.startswith('._')
+        ]
+        for filename in filenames:
+            if filename in IGNORED_PARTS or filename.startswith('._') or not filename.endswith('.html'):
+                continue
+            path = Path(dirpath) / filename
+            if any(part in IGNORED_PARTS or part.startswith('._') for part in path.relative_to(ROOT).parts):
+                continue
+            files.append(path)
+    return sorted(files)
+
+
+def iter_all_files() -> list[Path]:
+    files: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [
+            dirname for dirname in dirnames
+            if dirname not in IGNORED_PARTS and not dirname.startswith('._')
+        ]
+        for filename in filenames:
+            path = Path(dirpath) / filename
+            if any(part in IGNORED_PARTS or part.startswith('._') for part in path.relative_to(ROOT).parts):
+                continue
+            files.append(path)
+    return sorted(files)
 
 
 class LinkParser(HTMLParser):
@@ -54,12 +137,45 @@ def has_pattern(text: str, pattern: str) -> bool:
     return re.search(pattern, text, flags=re.IGNORECASE | re.DOTALL) is not None
 
 
+def visible_text(html: str) -> str:
+    no_scripts = re.sub(r'<(script|style)\b.*?</\1>', ' ', html, flags=re.IGNORECASE | re.DOTALL)
+    no_tags = re.sub(r'<[^>]+>', ' ', no_scripts)
+    return re.sub(r'\s+', ' ', no_tags)
+
+
+def content_lang(rel: str) -> str | None:
+    for lang in ('en', 'de', 'fa'):
+        if rel.startswith(f'{lang}/'):
+            return lang
+    match = DOWNLOAD_RE.match(rel)
+    if match:
+        return match.group(1)
+    return None
+
+
 def main() -> int:
     errors: list[str] = []
 
-    for file_path in HTML_FILES:
+    all_files = iter_all_files()
+    has_package_json = (ROOT / 'package.json').exists()
+    for path in all_files:
+        rel = path.relative_to(ROOT).as_posix()
+        name = path.name
+        if name == '.DS_Store' or name.startswith('._') or path.suffix.lower() == '.zip':
+            errors.append(f"Deploy artifact should not be committed: {rel}")
+        if name == 'package-lock.json' and not has_package_json:
+            errors.append(f"package-lock.json exists without package.json: {rel}")
+        if path.suffix.lower() in TEXT_SUFFIXES:
+            text = path.read_text(encoding='utf-8', errors='ignore')
+            for token in LEGAL_SUFFIX_PATTERNS:
+                if token in text:
+                    errors.append(f"Legal suffix still present ({token}): {rel}")
+
+    for file_path in iter_html_files():
         rel = file_path.relative_to(ROOT).as_posix()
         text = file_path.read_text(encoding='utf-8')
+        text_visible = visible_text(text)
+        rel_lang = content_lang(rel)
 
         if rel.startswith(LANG_PREFIXES):
             if 'rel="canonical"' not in text:
@@ -84,6 +200,8 @@ def main() -> int:
 
             if 'class="main-nav"' in text and not has_pattern(text, r'<nav[^>]*class="[^"]*\bmain-nav\b[^"]*"[^>]*aria-label='):
                 errors.append(f"Main nav missing aria-label: {rel}")
+            if has_pattern(text, r'<nav[^>]*class="[^"]*\bmain-nav\b[^"]*"[^>]*>.*?<ul[^>]*>\s*</ul>'):
+                errors.append(f"Main nav has empty list: {rel}")
 
             if 'class="nav-toggle"' in text:
                 if not has_pattern(text, r'<button[^>]*class="[^"]*\bnav-toggle\b[^"]*"[^>]*aria-label='):
@@ -100,10 +218,45 @@ def main() -> int:
                     if token in text:
                         errors.append(f"Unlocalized FA content ({token}): {rel}")
 
+            if rel_lang:
+                for token in SPILLOVER_TERMS.get(rel_lang, ()):
+                    if token in text_visible:
+                        errors.append(f"Possible language spillover ({token}): {rel}")
+
+            if '/news/' in rel and not rel.endswith('/index.html'):
+                expected = {
+                    'en/': 'Reading time:',
+                    'de/': 'Lesezeit:',
+                    'fa/': 'زمان مطالعه:',
+                }
+                label = next((v for k, v in expected.items() if rel.startswith(k)), None)
+                if label and label not in text and 'data-reading-time' not in text:
+                    errors.append(f"Missing localized reading time label: {rel}")
+
+        if rel.startswith('downloads/'):
+            if not rel_lang:
+                errors.append(f"Localized download file missing language suffix: {rel}")
+            else:
+                back_label, print_label = DOWNLOAD_LABELS[rel_lang]
+                if back_label not in text_visible:
+                    errors.append(f"Localized download missing back label ({back_label}): {rel}")
+                if print_label not in text_visible:
+                    errors.append(f"Localized download missing print label ({print_label}): {rel}")
+                for token in SPILLOVER_TERMS.get(rel_lang, ()):
+                    if token in text_visible:
+                        errors.append(f"Possible language spillover ({token}): {rel}")
+
+            article_count = len(re.findall(r'<article\b', text, flags=re.IGNORECASE))
+            for slug, minimum in DOWNLOAD_MIN_ARTICLES.items():
+                if rel.startswith(f'downloads/{slug}-') and article_count < minimum:
+                    errors.append(f"Printable resource too thin ({article_count} articles, expected at least {minimum}): {rel}")
+
         if 'slider.js' in text and 'hero-slider' not in text:
             errors.append(f"Unused slider.js include: {rel}")
         if 'form.js' in text and 'data-contact-form' not in text:
             errors.append(f"Unused form.js include: {rel}")
+        if has_pattern(text, r'\b(?:href|src|action)=["\']/(?!/)'):
+            errors.append(f"Root-relative local URL is unsafe for project Pages: {rel}")
 
         # Baseline SEO metadata checks for all pages.
         required_markers = (

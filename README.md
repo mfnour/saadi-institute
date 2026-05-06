@@ -1,20 +1,20 @@
 # Saadi Institute Static Website
 
-Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting (e.g., STRATO) via FTP.
+Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting, GitHub Pages, or another static host.
 
 ## Project structure
 - `index.html` root redirect
 - `fa/`, `de/`, `en/` language pages
-- `fa/news/`, `de/news/`, `en/news/` static blog pages
+- `fa/news/`, `de/news/`, `en/news/` static news and article pages
 - `fa/events/`, `de/events/`, `en/events/` static events pages
 - `fa/programs.html`, `de/programs.html`, `en/programs.html`
 - `fa/resources.html`, `de/resources.html`, `en/resources.html`
 - `fa/get-involved.html`, `de/get-involved.html`, `en/get-involved.html`
 - `fa/accessibility.html`, `de/accessibility.html`, `en/accessibility.html`
-- `assets/downloads/` PDF resources
+- `downloads/` printable static resources
 - `data/*-search.json` per-language search index
 
-## Add a new News post
+## Add a new News & Articles post
 1. Copy one of the existing files in `/<lang>/news/` (e.g. `2026-01-welcome.html`).
 2. Rename it to your date slug format: `YYYY-MM-topic.html`.
 3. Edit title/date/body in that file.
@@ -30,12 +30,10 @@ Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting 
 6. Fill the `data-event-calendar` block on the event page for Google/ICS export buttons.
 7. Optionally add the event page to `data/<lang>-search.json`.
 
-## Replace PDF downloads
-- Replace files in `assets/downloads/` with real PDFs:
-  - `saadi-brochure.pdf`
-  - `course-outline.pdf`
-  - `annual-report.pdf`
-- If file names change, update links in `/<lang>/downloads.html`.
+## Update downloadable resources
+- Current resources are real printable HTML files in `downloads/`.
+- Keep button labels honest: use “Open resource” / “Print resource” unless a real PDF file exists.
+- If PDF generation is added later, create actual PDF files first and then update links in `/<lang>/downloads.html`.
 
 ## Update search index JSON
 - Edit `data/fa-search.json`, `data/de-search.json`, `data/en-search.json` manually.
@@ -44,21 +42,50 @@ Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting 
   - `url`
   - `excerpt`
   - `keywords`
-- Keep URLs absolute from root (e.g. `/fa/events/index.html`).
+- Keep URLs site-root-style (e.g. `/fa/events/index.html`); `js/main.js` prefixes them correctly when the site is published under a GitHub Pages project path.
 
 ## Privacy-friendly defaults
 - No Google Maps embeds.
 - No analytics/tracking by default.
-- Newsletter UI is local-only; there is currently no server-side newsletter processing.
+- Newsletter registration is placeholder-only; there is currently no server-side newsletter processing.
+- Receipt/payment proof upload is placeholder-only; users are instructed to send proof manually by email.
 
 ## Form setup
-- Configure Formspree endpoint in `js/form.js` for contact forms.
-- Optional global runtime config can be set before JS loads:
-  - `window.SAADI_CONFIG.formspreeEndpoint` for contact form submissions
-  - `window.SAADI_CONFIG.newsletterEndpoint` for newsletter submissions
+- The static site currently uses email fallbacks and disabled placeholders for unfinished workflows.
+- Do not configure a real backend, newsletter provider, upload service, API key, or email service in this static repo yet.
+- Future backend notes are documented in `docs/backend-plan.md`.
+- Optional future runtime config can be set before JS loads:
+  - `window.SAADI_CONFIG.newsletterEnabled`
+  - `window.SAADI_CONFIG.newsletterEndpoint`
+  - `window.SAADI_CONFIG.receiptUploadEnabled`
+  - `window.SAADI_CONFIG.supportEndpoint`
   - `window.SAADI_CONFIG.newsletterFallbackEmail` and `window.SAADI_CONFIG.supportFallbackEmail` for mailto fallback
 
 ## Deploy (FTP / STRATO)
 1. Upload all files to the web root (`htdocs`/`public_html`).
 2. Ensure `index.html` is in root.
 3. Test `/fa/`, `/de/`, `/en/`, and nested pages like `/fa/news/...`.
+
+## Deploying with GitHub Pages
+1. Push this clean repo to GitHub.
+2. Open repository Settings.
+3. Go to Pages.
+4. Choose "Deploy from a branch."
+5. Select `main` and `/root`.
+6. Save.
+7. Visit the generated GitHub Pages URL.
+
+GitHub Pages may take a few minutes to publish. The HTML links are relative so the site can run under a project URL such as `https://USERNAME.github.io/REPOSITORY/`.
+
+## Deploy archive hygiene
+- Deploy ZIPs should contain only the static website files needed by the host.
+- Exclude `.git`, `__MACOSX`, `.DS_Store`, AppleDouble files such as `._*`, `*.zip`, `node_modules`, `vendor`, `.venv`, `dist`, `build`, and other local-only artifacts.
+- If creating a ZIP from the parent directory, use a clean archive command such as:
+
+```bash
+zip -r saadi-institute-clean.zip saadi-institute \
+  -x "*/.git/*" "*/__MACOSX/*" "*/.DS_Store" "*/._*" "*.zip" \
+     "*/node_modules/*" "*/vendor/*" "*/.venv/*" "*/dist/*" "*/build/*"
+```
+
+- Do not upload the local Git repository or macOS metadata folders to shared hosting.

@@ -1,11 +1,14 @@
-window.SAADI_CONFIG = window.SAADI_CONFIG || { formspreeEndpoint: 'https://formspree.io/f/XXXXXXXX' };
+window.SAADI_CONFIG = {
+  contactEndpoint: '',
+  ...(window.SAADI_CONFIG || {})
+};
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
   const notice = document.querySelector('[data-form-notice]');
   const fallbackEmail = (form.dataset.fallbackEmail || 'info@saadi-institute.de').trim();
-  const endpoint = (window.SAADI_CONFIG.formspreeEndpoint || '').trim();
-  const placeholder = endpoint.includes('XXXXXXXX');
+  const endpoint = (window.SAADI_CONFIG.contactEndpoint || '').trim();
+  const placeholder = !endpoint || endpoint.includes('XXXXXXXX');
   if (placeholder && notice) {
     notice.innerHTML = notice.dataset.fallback || 'Form endpoint not configured.';
   }

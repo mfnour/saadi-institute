@@ -1,3 +1,13 @@
+window.SAADI_CONFIG = {
+  newsletterEnabled: false,
+  newsletterEndpoint: '',
+  newsletterFallbackEmail: 'info@saadi-institute.de',
+  receiptUploadEnabled: false,
+  supportEndpoint: '',
+  supportFallbackEmail: 'info@saadi-institute.de',
+  ...(window.SAADI_CONFIG || {})
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   const LANGS = ['fa', 'de', 'en'];
 
@@ -20,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
       resultsTitle: 'نتایج',
       downloads: 'دانلودها',
       events: 'رویدادها',
-      news: 'اخبار',
-      thanks: 'سپاسگزاریم. برای تکمیل عضویت، ایمیل پیش‌نویس‌شده را ارسال کنید.',
+      news: 'اخبار و مطالب',
+      thanks: 'سپاسگزاریم. لطفا ایمیل آماده‌شده را ارسال کنید.',
       menu: 'منو',
       nav: 'پیمایش اصلی',
       language: 'زبان',
@@ -30,11 +40,14 @@ document.addEventListener('DOMContentLoaded', () => {
       copied: 'کپی شد',
       copyFailed: 'کپی نشد',
       minutes: 'دقیقه',
+      readingTime: 'زمان مطالعه',
+      minuteSingular: 'دقیقه',
+      minutePlural: 'دقیقه',
       navHome: 'خانه',
       navAbout: 'درباره',
       navPrograms: 'برنامه ها',
       navEvents: 'رویدادها',
-      navNews: 'اخبار',
+      navNews: 'اخبار و مطالب',
       navResources: 'منابع',
       navInvolved: 'مشارکت',
       navContact: 'تماس',
@@ -55,24 +68,34 @@ document.addEventListener('DOMContentLoaded', () => {
       a11yClose: 'بستن',
       newsletterConsent: 'لطفا با دریافت خبرنامه موافقت کنید.',
       invalidEmail: 'ایمیل معتبر وارد کنید.',
-      newsletterSaved: 'عضویت شما ثبت شد.',
+      newsletterSoon: 'ثبت‌نام خبرنامه به‌زودی در دسترس خواهد بود. تا آن زمان، اگر مایل به دریافت به‌روزرسانی‌ها هستید لطفا از طریق ایمیل با ما تماس بگیرید.',
+      newsletterSubmitted: 'درخواست خبرنامه ارسال شد.',
+      newsletterFailed: 'ثبت‌نام خبرنامه تکمیل نشد. لطفاً از طریق ایمیل با ما تماس بگیرید.',
       supportInvalid: 'لطفا مبلغ و نوع حمایت را انتخاب کنید.',
-      supportReady: 'ایمیل حمایت آماده شد. لطفا آن را ارسال کنید.',
+      supportReady: 'ایمیل حمایت آماده شد. لطفا آن را ارسال کنید و در صورت وجود، رسید یا گواهی پرداخت را به همان ایمیل پیوست کنید.',
+      supportUploadSoon: 'بارگذاری آنلاین رسید پرداخت به‌زودی در دسترس خواهد بود. فعلا لطفا رسید یا گواهی پرداخت را از طریق ایمیل برای ما ارسال کنید.',
+      supportEmailSubject: 'درخواست حمایت',
+      supportEmailMode: 'نوع حمایت',
+      supportEmailAmount: 'مبلغ / چارچوب بودجه',
+      supportEmailName: 'نام',
+      supportEmailAddress: 'ایمیل',
+      supportEmailMessage: 'پیام',
+      supportEmailProof: 'لطفاً پیش از ارسال، در صورت وجود، رسید یا گواهی پرداخت را به این ایمیل پیوست کنید.',
       getInvolved: 'مشارکت',
       accessibility: 'دسترسی پذیری'
     },
     de: {
       search: 'Suche',
-      close: 'Schliessen',
+      close: 'Schließen',
       placeholder: 'Website durchsuchen ...',
       noResults: 'Keine Ergebnisse gefunden.',
       readMore: 'Mehr lesen',
       resultsTitle: 'Ergebnisse',
       downloads: 'Downloads',
       events: 'Veranstaltungen',
-      news: 'News',
-      thanks: 'Danke. Zum Abschluss senden Sie bitte die vorbereitete E-Mail ab.',
-      menu: 'Menue',
+      news: 'Artikel & Neuigkeiten',
+      thanks: 'Danke. Bitte senden Sie die vorbereitete E-Mail ab.',
+      menu: 'Menü',
       nav: 'Hauptnavigation',
       language: 'Sprache',
       skip: 'Zum Inhalt springen',
@@ -80,11 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
       copied: 'Kopiert',
       copyFailed: 'Kopieren fehlgeschlagen',
       minutes: 'Min.',
+      readingTime: 'Lesezeit',
+      minuteSingular: 'Minute',
+      minutePlural: 'Minuten',
       navHome: 'Start',
-      navAbout: 'Ueber uns',
+      navAbout: 'Über uns',
       navPrograms: 'Programme',
       navEvents: 'Veranstaltungen',
-      navNews: 'Neuigkeiten',
+      navNews: 'Artikel & Neuigkeiten',
       navResources: 'Ressourcen',
       navInvolved: 'Mitmachen',
       navContact: 'Kontakt',
@@ -93,21 +119,31 @@ document.addEventListener('DOMContentLoaded', () => {
       allMonths: 'Alle Monate',
       allTypes: 'Alle Veranstaltungstypen',
       eventsCalendar: 'Event-Kalender',
-      noEventsVisible: 'Keine Events fuer diesen Filter.',
+      noEventsVisible: 'Keine Veranstaltungen für diesen Filter.',
       calendarLegend: 'Markierte Tage enthalten geplante Events.',
       addToCalendar: 'Zum Kalender',
       googleCalendar: 'Google Kalender',
       downloadICS: 'ICS herunterladen',
       a11y: 'Barrierefreiheit',
-      a11yLargeText: 'Groessere Schrift',
+      a11yLargeText: 'Größere Schrift',
       a11yHighContrast: 'Hoher Kontrast',
       a11yReaderMode: 'Lesemodus',
-      a11yClose: 'Schliessen',
+      a11yClose: 'Schließen',
       newsletterConsent: 'Bitte stimmen Sie dem Newsletter zu.',
-      invalidEmail: 'Bitte eine gueltige E-Mail eingeben.',
-      newsletterSaved: 'Ihre Anmeldung wurde gespeichert.',
-      supportInvalid: 'Bitte Betrag und Art der Unterstuetzung auswaehlen.',
-      supportReady: 'Unterstuetzungs-E-Mail ist vorbereitet. Bitte senden Sie sie ab.',
+      invalidEmail: 'Bitte eine gültige E-Mail eingeben.',
+      newsletterSoon: 'Die Newsletter-Anmeldung wird bald verfügbar sein. Bis dahin kontaktieren Sie uns bitte per E-Mail, wenn Sie Updates erhalten möchten.',
+      newsletterSubmitted: 'Ihre Newsletter-Anfrage wurde gesendet.',
+      newsletterFailed: 'Die Newsletter-Anmeldung konnte nicht abgeschlossen werden. Bitte kontaktieren Sie uns per E-Mail.',
+      supportInvalid: 'Bitte Betrag und Art der Unterstützung auswählen.',
+      supportReady: 'Die E-Mail zur Unterstützung ist vorbereitet. Bitte senden Sie sie ab und fügen Sie, falls vorhanden, den Zahlungsnachweis manuell bei.',
+      supportUploadSoon: 'Der Online-Upload von Zahlungsnachweisen wird bald verfügbar sein. Bitte senden Sie Ihren Zahlungsnachweis bis dahin per E-Mail.',
+      supportEmailSubject: 'Unterstützungsanfrage',
+      supportEmailMode: 'Art der Unterstützung',
+      supportEmailAmount: 'Betrag / Budgetrahmen',
+      supportEmailName: 'Name',
+      supportEmailAddress: 'E-Mail',
+      supportEmailMessage: 'Nachricht',
+      supportEmailProof: 'Bitte fügen Sie vor dem Absenden Ihren Zahlungsnachweis bei, falls vorhanden.',
       getInvolved: 'Mitmachen',
       accessibility: 'Barrierefreiheit'
     },
@@ -120,8 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
       resultsTitle: 'Results',
       downloads: 'Downloads',
       events: 'Events',
-      news: 'News',
-      thanks: 'Thanks. Please send the prepared email to complete signup.',
+      news: 'News & Articles',
+      thanks: 'Thanks. Please send the prepared email.',
       menu: 'Menu',
       nav: 'Main navigation',
       language: 'Language',
@@ -130,11 +166,14 @@ document.addEventListener('DOMContentLoaded', () => {
       copied: 'Copied',
       copyFailed: 'Copy failed',
       minutes: 'min read',
+      readingTime: 'Reading time',
+      minuteSingular: 'minute',
+      minutePlural: 'minutes',
       navHome: 'Home',
       navAbout: 'About',
       navPrograms: 'Programs',
       navEvents: 'Events',
-      navNews: 'News',
+      navNews: 'News & Articles',
       navResources: 'Resources',
       navInvolved: 'Get Involved',
       navContact: 'Contact',
@@ -155,9 +194,19 @@ document.addEventListener('DOMContentLoaded', () => {
       a11yClose: 'Close',
       newsletterConsent: 'Please consent to receiving updates.',
       invalidEmail: 'Please enter a valid email address.',
-      newsletterSaved: 'Your signup was saved.',
+      newsletterSoon: 'Newsletter registration will be available soon. Until then, please contact us by email if you would like to receive updates.',
+      newsletterSubmitted: 'Newsletter request sent.',
+      newsletterFailed: 'Newsletter registration could not be completed. Please contact us by email.',
       supportInvalid: 'Please choose an amount and support type.',
-      supportReady: 'Support email prepared. Please send it to complete your request.',
+      supportReady: 'Support email prepared. Please send it and manually attach or send the payment receipt/proof if available.',
+      supportUploadSoon: 'Online receipt upload will be available soon. For now, please send your payment receipt/payment proof by email.',
+      supportEmailSubject: 'Support request',
+      supportEmailMode: 'Support type',
+      supportEmailAmount: 'Amount / Budget frame',
+      supportEmailName: 'Name',
+      supportEmailAddress: 'Email',
+      supportEmailMessage: 'Message',
+      supportEmailProof: 'Before sending, please attach your payment receipt/proof to this email if available.',
       getInvolved: 'Get involved',
       accessibility: 'Accessibility'
     }
@@ -195,6 +244,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (url.startsWith('/')) return `${basePrefix}${url}`;
     return url;
   };
+
+  const localizedFileMap = {
+    'news/gulistan-stories.html': { fa: 'news/golestan-stories.html', de: 'news/golestan-geschichten.html', en: 'news/gulistan-stories.html' },
+    'news/golestan-stories.html': { fa: 'news/golestan-stories.html', de: 'news/golestan-geschichten.html', en: 'news/gulistan-stories.html' },
+    'news/golestan-geschichten.html': { fa: 'news/golestan-stories.html', de: 'news/golestan-geschichten.html', en: 'news/gulistan-stories.html' },
+    'news/saadi-schiller-literary-dialogue.html': { fa: 'news/saadi-schiller-literary-dialogue.html', de: 'news/saadi-schiller-literarischer-dialog.html', en: 'news/saadi-schiller-literary-dialogue.html' },
+    'news/saadi-schiller-literarischer-dialog.html': { fa: 'news/saadi-schiller-literary-dialogue.html', de: 'news/saadi-schiller-literarischer-dialog.html', en: 'news/saadi-schiller-literary-dialogue.html' },
+    'news/persian-word-library.html': { fa: 'news/persian-word-library.html', de: 'news/persische-wortbibliothek.html', en: 'news/persian-word-library.html' },
+    'news/persische-wortbibliothek.html': { fa: 'news/persian-word-library.html', de: 'news/persische-wortbibliothek.html', en: 'news/persian-word-library.html' }
+  };
+  const getLocalizedFile = (lang) => localizedFileMap[current.file]?.[lang] || current.file;
 
   const current = getCurrentLangAndFile();
   if (!current.lang) {
@@ -395,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     LANGS.forEach((lang) => {
       const a = document.createElement('a');
       a.className = `lang-btn${current.lang === lang ? ' active' : ''}`;
-      a.href = current.lang && current.file ? toLangFile(lang, current.file) : toLangHome(lang);
+      a.href = current.lang && current.file ? toLangFile(lang, getLocalizedFile(lang)) : toLangHome(lang);
       a.textContent = lang.toUpperCase();
       wrap.appendChild(a);
     });
@@ -420,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = toLangHome(targetLang);
         return;
       }
-      const target = toLangFile(targetLang, current.file);
+      const target = toLangFile(targetLang, getLocalizedFile(targetLang));
       window.location.href = target;
     });
   });
@@ -536,11 +596,15 @@ document.addEventListener('DOMContentLoaded', () => {
     a11yButton.className = 'a11y-trigger';
     a11yButton.textContent = langPack.a11y;
     a11yButton.setAttribute('aria-expanded', 'false');
+    a11yButton.setAttribute('aria-controls', 'a11y-panel');
     btn.insertAdjacentElement('afterend', a11yButton);
 
     const a11yPanel = document.createElement('div');
+    a11yPanel.id = 'a11y-panel';
     a11yPanel.className = 'a11y-panel';
     a11yPanel.hidden = true;
+    a11yPanel.setAttribute('role', 'region');
+    a11yPanel.setAttribute('aria-label', langPack.a11y);
     a11yPanel.innerHTML = `<div class="a11y-head"><strong>${langPack.a11y}</strong><button type="button" class="a11y-close">${langPack.a11yClose}</button></div>
       <label><input type="checkbox" data-a11y="large"> ${langPack.a11yLargeText}</label>
       <label><input type="checkbox" data-a11y="contrast"> ${langPack.a11yHighContrast}</label>
@@ -565,9 +629,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    const closeA11y = () => {
+    const closeA11y = (restoreFocus = false) => {
       a11yPanel.hidden = true;
       a11yButton.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) a11yButton.focus();
     };
 
     a11yButton.addEventListener('click', () => {
@@ -577,7 +642,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const a11yClose = a11yPanel.querySelector('.a11y-close');
-    if (a11yClose) a11yClose.addEventListener('click', closeA11y);
+    if (a11yClose) a11yClose.addEventListener('click', () => closeA11y(true));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !a11yPanel.hidden) closeA11y(true);
+    });
 
     document.addEventListener('click', (e) => {
       if (a11yPanel.hidden) return;
@@ -737,16 +806,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = form.querySelector('input[type="email"]');
     const consent = form.querySelector('[name="newsletter-consent"]');
     const saveCheck = form.querySelector('[name="newsletter-save"]');
+    const submitButton = form.querySelector('[type="submit"]');
+    const emailFallback = form.querySelector('[data-newsletter-email]');
     const message = form.querySelector('.newsletter-message');
     const key = `saadi-newsletter-${current.lang || 'en'}`;
     const saved = storage.get(key);
     const endpoint = (window.SAADI_CONFIG?.newsletterEndpoint || '').trim();
     const fallbackEmail = (window.SAADI_CONFIG?.newsletterFallbackEmail || 'info@saadi-institute.de').trim();
-    const endpointPlaceholder = endpoint.includes('XXXXXXXX');
+    const newsletterEnabled = window.SAADI_CONFIG?.newsletterEnabled === true;
+    const endpointPlaceholder = !endpoint || endpoint.includes('XXXXXXXX');
+    const placeholderMode = !newsletterEnabled || endpointPlaceholder;
     if (saved && emailInput) emailInput.value = saved;
+    if (emailFallback) {
+      emailFallback.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(`Newsletter updates (${(current.lang || 'en').toUpperCase()})`)}`;
+    }
+
+    if (placeholderMode) {
+      if (message) message.textContent = langPack.newsletterSoon;
+      if (submitButton) submitButton.disabled = true;
+      if (emailInput) emailInput.disabled = true;
+      if (consent) consent.disabled = true;
+      if (saveCheck) saveCheck.disabled = true;
+    } else {
+      if (submitButton) submitButton.disabled = false;
+      if (emailInput) emailInput.disabled = false;
+      if (consent) consent.disabled = false;
+      if (saveCheck) saveCheck.disabled = false;
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (placeholderMode) {
+        if (message) message.textContent = langPack.newsletterSoon;
+        return;
+      }
       const email = (emailInput?.value || '').trim();
       if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
         if (message) message.textContent = langPack.invalidEmail;
@@ -763,22 +856,15 @@ document.addEventListener('DOMContentLoaded', () => {
         storage.remove(key);
       }
 
-      if (endpoint && !endpointPlaceholder) {
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ email, lang: current.lang || 'en' })
-          });
-          if (message) message.textContent = res.ok ? langPack.newsletterSaved : langPack.thanks;
-        } catch (_) {
-          if (message) message.textContent = langPack.thanks;
-        }
-      } else {
-        const subject = encodeURIComponent(`Newsletter signup (${(current.lang || 'en').toUpperCase()})`);
-        const body = encodeURIComponent(`Please add this email to the newsletter list:\n\n${email}`);
-        window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
-        if (message) message.textContent = langPack.thanks;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, lang: current.lang || 'en' })
+        });
+        if (message) message.textContent = res.ok ? langPack.newsletterSubmitted : langPack.newsletterFailed;
+      } catch (_) {
+        if (message) message.textContent = langPack.newsletterFailed;
       }
 
       if (emailInput && saveCheck?.checked) {
@@ -795,6 +881,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-support-form]').forEach((form) => {
     const notice = form.querySelector('[data-support-notice]');
     const fallbackEmail = (window.SAADI_CONFIG?.supportFallbackEmail || 'info@saadi-institute.de').trim();
+    const uploadInput = form.querySelector('[data-receipt-upload]');
+    const uploadNotice = form.querySelector('[data-receipt-upload-notice]');
+    const supportEndpoint = (window.SAADI_CONFIG?.supportEndpoint || '').trim();
+    const uploadEnabled = window.SAADI_CONFIG?.receiptUploadEnabled === true && supportEndpoint && !supportEndpoint.includes('XXXXXXXX');
+
+    if (!uploadEnabled) {
+      if (uploadInput) uploadInput.disabled = true;
+      if (uploadNotice) uploadNotice.textContent = langPack.supportUploadSoon;
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form).entries());
@@ -804,10 +900,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (notice) notice.textContent = langPack.supportInvalid;
         return;
       }
-      const subject = encodeURIComponent(`Support request (${mode})`);
-      const body = encodeURIComponent(
-        `Support type: ${mode}\nAmount: ${amount}\nName: ${data.name || ''}\nEmail: ${data.email || ''}\nReceipt requested: ${data.receipt ? 'yes' : 'no'}\nMessage: ${data.message || ''}`
-      );
+      const subject = encodeURIComponent(`${langPack.supportEmailSubject} (${mode})`);
+      const body = encodeURIComponent([
+        `${langPack.supportEmailMode}: ${mode}`,
+        `${langPack.supportEmailAmount}: ${amount}`,
+        `${langPack.supportEmailName}: ${data.name || ''}`,
+        `${langPack.supportEmailAddress}: ${data.email || ''}`,
+        `${langPack.supportEmailMessage}: ${data.message || ''}`,
+        '',
+        langPack.supportEmailProof
+      ].join('\n'));
       window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
       if (notice) notice.textContent = langPack.supportReady;
     });
@@ -818,7 +920,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!target) return;
     const words = target.textContent.trim().split(/\s+/).length;
     const minutes = Math.max(1, Math.round(words / 220));
-    el.textContent = `${minutes} ${langPack.minutes}`;
+    let formattedMinutes = String(minutes);
+    if (current.lang === 'fa') {
+      try {
+        formattedMinutes = new Intl.NumberFormat('fa-IR').format(minutes);
+      } catch (_) {
+        formattedMinutes = String(minutes);
+      }
+    }
+    const unit = minutes === 1 ? langPack.minuteSingular : langPack.minutePlural;
+    el.textContent = `${langPack.readingTime}: ${formattedMinutes} ${unit}`;
   });
 
   document.querySelectorAll('[data-copy-url]').forEach((btn) => {

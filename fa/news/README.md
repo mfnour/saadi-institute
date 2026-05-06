@@ -1,1 +1,1 @@
-Placeholder folder for phase 2 News/Blog content.\n
+محتوای ایستای بخش اخبار و مطالب سایت فارسی.

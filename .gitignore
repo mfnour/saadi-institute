@@ -1,0 +1,12 @@
+.DS_Store
+._*
+__MACOSX/
+*.zip
+node_modules/
+vendor/
+.venv/
+dist/
+build/
+.cache/
+.playwright/
+.playwright-mcp/

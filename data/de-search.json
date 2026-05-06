@@ -1,20 +1,158 @@
 [
-  {"title":"Start","url":"/de/index.html","excerpt":"Uebersicht und aktuelle Inhalte","keywords":"start saadi berlin gemeinnuetzig"},
-  {"title":"Ueber uns","url":"/de/about.html","excerpt":"Profil und Auftrag","keywords":"ueber uns mission"},
-  {"title":"Vision & Ziele","url":"/de/goals.html","excerpt":"Strategische Ziele","keywords":"vision ziele strategie"},
-  {"title":"Programme","url":"/de/programs.html","excerpt":"Programmpfade, Anmeldung und FAQ","keywords":"programme kurse anmeldung integration"},
-  {"title":"Taetigkeitsfelder","url":"/de/activity.html","excerpt":"Bildung, Kultur und Publikationen","keywords":"taetigkeit programme kultur"},
-  {"title":"Bildung & Integration","url":"/de/education.html","excerpt":"Kurse und Integrationsangebote","keywords":"bildung integration kurse"},
-  {"title":"Kulturelle Bruecke","url":"/de/bridge.html","excerpt":"Interkultureller Dialog","keywords":"bruecke dialog kultur"},
-  {"title":"Publikationen","url":"/de/publications.html","excerpt":"Forschung und Publikationen","keywords":"publikationen forschung"},
-  {"title":"Ressourcen","url":"/de/resources.html","excerpt":"Downloads, Publikationen und Wirkungsdaten","keywords":"ressourcen downloads berichte barrierefreiheit"},
-  {"title":"Mitmachen","url":"/de/get-involved.html","excerpt":"Ehrenamt, Partnerschaften und Spenden","keywords":"mitmachen spende partnerschaft ehrenamt"},
-  {"title":"Barrierefreiheit","url":"/de/accessibility.html","excerpt":"Hinweise und Lesbarkeitsoptionen","keywords":"barrierefreiheit kontrast lesemodus"},
-  {"title":"Rechtliches & Kontakt","url":"/de/contact.html","excerpt":"Kontakt und rechtliche Angaben","keywords":"kontakt rechtliches email"},
-  {"title":"Downloads","url":"/de/downloads.html","excerpt":"PDF Ressourcen","keywords":"downloads broschuere bericht"},
-  {"title":"Veranstaltungen","url":"/de/events/index.html","excerpt":"Aktuelle Termine","keywords":"veranstaltungen workshop konferenz salon"},
-  {"title":"Neuigkeiten","url":"/de/news/index.html","excerpt":"Aktuelle Meldungen","keywords":"news updates"},
-  {"title":"Willkommen 2026","url":"/de/news/2026-01-welcome.html","excerpt":"Fahrplan und Schwerpunkte","keywords":"willkommen roadmap 2026"},
-  {"title":"Bildungsprogramme erweitert","url":"/de/news/2026-02-programs.html","excerpt":"Neue Bildungsformate","keywords":"programme bildung"},
-  {"title":"Kulturelle Bruecke in der Praxis","url":"/de/news/2026-02-cultural-bridge.html","excerpt":"Highlights der Zusammenarbeit","keywords":"bruecke partnerschaften berlin"}
+  {
+    "title": "Start",
+    "url": "/de/index.html",
+    "excerpt": "Einstieg zu Saadi, Schiller, Geschichten, Wortbibliothek und Ressourcen.",
+    "keywords": "start saadi schiller geschichten wortbibliothek"
+  },
+  {
+    "title": "Ueber uns",
+    "url": "/de/about.html",
+    "excerpt": "Profil und Auftrag",
+    "keywords": "ueber uns mission"
+  },
+  {
+    "title": "Vision & Ziele",
+    "url": "/de/goals.html",
+    "excerpt": "Strategische Ziele",
+    "keywords": "vision ziele strategie"
+  },
+  {
+    "title": "Programme",
+    "url": "/de/programs.html",
+    "excerpt": "Programmpfade, Anmeldung und FAQ",
+    "keywords": "programme kurse anmeldung integration"
+  },
+  {
+    "title": "Taetigkeitsfelder",
+    "url": "/de/activity.html",
+    "excerpt": "Bildung, Kultur und Publikationen",
+    "keywords": "taetigkeit programme kultur"
+  },
+  {
+    "title": "Bildung & Integration",
+    "url": "/de/education.html",
+    "excerpt": "Kurse und Integrationsangebote",
+    "keywords": "bildung integration kurse"
+  },
+  {
+    "title": "Kulturelle Bruecke",
+    "url": "/de/bridge.html",
+    "excerpt": "Interkultureller Dialog",
+    "keywords": "bruecke dialog kultur"
+  },
+  {
+    "title": "Publikationen",
+    "url": "/de/publications.html",
+    "excerpt": "Forschung und Publikationen",
+    "keywords": "publikationen forschung"
+  },
+  {
+    "title": "Ressourcen",
+    "url": "/de/resources.html",
+    "excerpt": "Downloads, Publikationen und Wirkungsdaten",
+    "keywords": "ressourcen downloads berichte barrierefreiheit"
+  },
+  {
+    "title": "Mitmachen",
+    "url": "/de/get-involved.html",
+    "excerpt": "Ehrenamt, Partnerschaften und finanzielle Unterstützung",
+    "keywords": "mitmachen unterstuetzung partnerschaft ehrenamt foerderung"
+  },
+  {
+    "title": "Barrierefreiheit",
+    "url": "/de/accessibility.html",
+    "excerpt": "Hinweise und Lesbarkeitsoptionen",
+    "keywords": "barrierefreiheit kontrast lesemodus"
+  },
+  {
+    "title": "Rechtliches & Kontakt",
+    "url": "/de/contact.html",
+    "excerpt": "Kontakt und rechtliche Angaben",
+    "keywords": "kontakt rechtliches email"
+  },
+  {
+    "title": "Downloads",
+    "url": "/de/downloads.html",
+    "excerpt": "Druckbare Leselisten, Geschichten, Glossare und Vergleichsleitfäden.",
+    "keywords": "downloads ressourcen druckbar"
+  },
+  {
+    "title": "Veranstaltungen",
+    "url": "/de/events/index.html",
+    "excerpt": "Aktuelle Termine",
+    "keywords": "veranstaltungen workshop konferenz salon"
+  },
+  {
+    "title": "Artikel & Neuigkeiten",
+    "url": "/de/news/index.html",
+    "excerpt": "Neuigkeiten, Beiträge, Golestan-Geschichten, Wortnotizen und Literaturgeschichte.",
+    "keywords": "neuigkeiten beiträge golestan"
+  },
+  {
+    "title": "Willkommen 2026",
+    "url": "/de/news/2026-01-welcome.html",
+    "excerpt": "Fahrplan und Schwerpunkte",
+    "keywords": "willkommen roadmap 2026"
+  },
+  {
+    "title": "Bildungsprogramme erweitert",
+    "url": "/de/news/2026-02-programs.html",
+    "excerpt": "Neue Bildungsformate",
+    "keywords": "programme bildung"
+  },
+  {
+    "title": "Kulturelle Bruecke in der Praxis",
+    "url": "/de/news/2026-02-cultural-bridge.html",
+    "excerpt": "Highlights der Zusammenarbeit",
+    "keywords": "bruecke partnerschaften berlin"
+  },
+  {
+    "title": "Saadi und ethische Literatur",
+    "url": "/de/news/2026-03-saadi-ethical-literature.html",
+    "excerpt": "Saadi als Stimme ethischer und bildender Literatur",
+    "keywords": "saadi ethik literatur persisch"
+  },
+  {
+    "title": "Schiller und humanistisches Denken",
+    "url": "/de/news/2026-03-schiller-humanistic-thought.html",
+    "excerpt": "Schiller, aesthetische Bildung und Menschenwuerde",
+    "keywords": "schiller humanismus literatur"
+  },
+  {
+    "title": "Buchnotiz: Der Golestan",
+    "url": "/de/news/2026-03-book-note-golestan.html",
+    "excerpt": "Eine kurze Einfuehrung in Saadis Golestan",
+    "keywords": "buchnotiz zusammenfassung golestan saadi"
+  },
+  {
+    "title": "Literaturgeschichte: Uebersetzung als Bruecke",
+    "url": "/de/news/2026-03-literary-history-translation.html",
+    "excerpt": "Uebersetzung, kulturelle Erinnerung und Dialog zwischen Sprachen",
+    "keywords": "literaturgeschichte uebersetzung kultur"
+  },
+  {
+    "title": "Wochennotiz: Eine Zeile fuer den Dialog",
+    "url": "/de/news/2026-03-weekly-note-poetry-dialogue.html",
+    "excerpt": "Eine Wochennotiz zu Dichtung und Dialog",
+    "keywords": "wochennotiz zitat gedicht dialog"
+  },
+  {
+    "title": "Kurze Geschichten aus dem Golestan",
+    "url": "/de/news/golestan-geschichten.html",
+    "excerpt": "Zehn Nacherzählungen nach Motiven aus Saadis Golestan.",
+    "keywords": "golestan geschichten saadi"
+  },
+  {
+    "title": "Saadi und Schiller: Ein literarischer Dialog",
+    "url": "/de/news/saadi-schiller-literarischer-dialog.html",
+    "excerpt": "Ein vertiefender Vergleich zu Würde, Schönheit, Bildung und Freiheit.",
+    "keywords": "saadi schiller dialog"
+  },
+  {
+    "title": "Persische Wortbibliothek",
+    "url": "/de/news/persische-wortbibliothek.html",
+    "excerpt": "Dreißig persische Kultur- und Literaturwörter.",
+    "keywords": "persische wörter glossar kultur"
+  }
 ]

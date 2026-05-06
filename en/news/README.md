@@ -1,1 +1,1 @@
-Placeholder folder for phase 2 News/Blog content.\n
+Static News & Articles content for the English site.
