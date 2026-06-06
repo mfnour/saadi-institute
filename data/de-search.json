@@ -2,74 +2,50 @@
   {
     "title": "Start",
     "url": "/de/index.html",
-    "excerpt": "Einstieg zu Saadi, Schiller, Geschichten, Wortbibliothek und Ressourcen.",
-    "keywords": "start saadi schiller geschichten wortbibliothek"
+    "excerpt": "Berliner Kultur- und Bildungsinstitut für persische Sprache, Literatur, Kunst und kulturellen Dialog.",
+    "keywords": "start saadi institute berlin persische sprache literatur kunst kultureller dialog"
   },
   {
-    "title": "Ueber uns",
+    "title": "Über das Institut",
     "url": "/de/about.html",
-    "excerpt": "Profil und Auftrag",
-    "keywords": "ueber uns mission"
+    "excerpt": "Auftrag, Gemeinwohlorientierung, kultureller Arbeitsbereich und institutionelle Werte im Berliner und europäischen Kontext.",
+    "keywords": "ueber das institut auftrag gemeinwohl berlin europa persische literatur kulturelles gedaechtnis"
   },
   {
     "title": "Vision & Ziele",
     "url": "/de/goals.html",
-    "excerpt": "Strategische Ziele",
+    "excerpt": "Strategische Ziele und Werte.",
     "keywords": "vision ziele strategie"
   },
   {
     "title": "Programme",
     "url": "/de/programs.html",
-    "excerpt": "Programmpfade, Anmeldung und FAQ",
-    "keywords": "programme kurse anmeldung integration"
+    "excerpt": "Geplante Bildungsformate zu persischer Sprache, Literatur, Kunst, Workshops und öffentlichem Lernen.",
+    "keywords": "programme bildungsformate persische sprache literatur kunst workshops vortraege lernen"
   },
   {
-    "title": "Taetigkeitsfelder",
-    "url": "/de/activity.html",
-    "excerpt": "Bildung, Kultur und Publikationen",
-    "keywords": "taetigkeit programme kultur"
+    "title": "Aktuelles",
+    "url": "/de/updates/index.html",
+    "excerpt": "Gemeinsamer Bereich für geplante Veranstaltungen, Vorträge, Artikel, Publikationsnotizen, kulturelle Hinweise und Bildungsneuigkeiten.",
+    "keywords": "aktuelles veranstaltungen vortraege artikel publikationsnotizen kulturelle hinweise bildungsneuigkeiten"
   },
   {
-    "title": "Bildung & Integration",
-    "url": "/de/education.html",
-    "excerpt": "Kurse und Integrationsangebote",
-    "keywords": "bildung integration kurse"
-  },
-  {
-    "title": "Kulturelle Bruecke",
-    "url": "/de/bridge.html",
-    "excerpt": "Interkultureller Dialog",
-    "keywords": "bruecke dialog kultur"
+    "title": "Galerie",
+    "url": "/de/gallery.html",
+    "excerpt": "Bildmaterial der Website und künftiges Medienarchiv für Dokumentation, Ausstellungen, Workshops und Vorträge.",
+    "keywords": "galerie medienarchiv dokumentation ausstellungen workshops vortraege bilder videos"
   },
   {
     "title": "Publikationen",
     "url": "/de/publications.html",
-    "excerpt": "Forschung und Publikationen",
-    "keywords": "publikationen forschung"
+    "excerpt": "Essays, Übersetzungen, Lehrmaterialien, Publikationsnotizen, forschungsnahe Beiträge und mehrsprachige Ressourcen.",
+    "keywords": "publikationen redaktion essays uebersetzungen lehrmaterialien mehrsprachige ressourcen forschungsbeitraege"
   },
   {
     "title": "Ressourcen",
     "url": "/de/resources.html",
-    "excerpt": "Downloads, Publikationen und Wirkungsdaten",
+    "excerpt": "Downloads, Publikationen und Wirkungsdaten.",
     "keywords": "ressourcen downloads berichte barrierefreiheit"
-  },
-  {
-    "title": "Mitmachen",
-    "url": "/de/get-involved.html",
-    "excerpt": "Ehrenamt, Partnerschaften und finanzielle Unterstützung",
-    "keywords": "mitmachen unterstuetzung partnerschaft ehrenamt foerderung"
-  },
-  {
-    "title": "Barrierefreiheit",
-    "url": "/de/accessibility.html",
-    "excerpt": "Hinweise und Lesbarkeitsoptionen",
-    "keywords": "barrierefreiheit kontrast lesemodus"
-  },
-  {
-    "title": "Rechtliches & Kontakt",
-    "url": "/de/contact.html",
-    "excerpt": "Kontakt und rechtliche Angaben",
-    "keywords": "kontakt rechtliches email"
   },
   {
     "title": "Downloads",
@@ -78,81 +54,117 @@
     "keywords": "downloads ressourcen druckbar"
   },
   {
-    "title": "Veranstaltungen",
-    "url": "/de/events/index.html",
-    "excerpt": "Aktuelle Termine",
-    "keywords": "veranstaltungen workshop konferenz salon"
+    "title": "Ferdowsi Shahnameh-PDF",
+    "url": "/assets/documents/ferdowsi-shahnameh-de.pdf",
+    "excerpt": "Deutsche Shahnameh-PDF zum Gedenktag für Ferdowsi.",
+    "keywords": "Ferdowsi Shahnameh persische Sprache iranische Identität Gedenktag PDF"
   },
   {
-    "title": "Artikel & Neuigkeiten",
-    "url": "/de/news/index.html",
-    "excerpt": "Neuigkeiten, Beiträge, Golestan-Geschichten, Wortnotizen und Literaturgeschichte.",
-    "keywords": "neuigkeiten beiträge golestan"
+    "title": "Mitmachen",
+    "url": "/de/get-involved.html",
+    "excerpt": "Wege für Vortragsvorschläge, Programmkooperation, Ehrenamt, Redaktion, Partnerschaften und Unterstützung.",
+    "keywords": "mitmachen zusammenarbeit ehrenamt workshops redaktion uebersetzung partnerschaften unterstuetzung"
+  },
+  {
+    "title": "Barrierefreiheit",
+    "url": "/de/accessibility.html",
+    "excerpt": "Hinweise und Lesbarkeitsoptionen.",
+    "keywords": "barrierefreiheit kontrast lesemodus"
+  },
+  {
+    "title": "Kontakt & Anfragen",
+    "url": "/de/contact.html",
+    "excerpt": "Allgemeine, programmbezogene, partnerschaftliche und publizistische Kontaktwege mit rechtlichen Angaben.",
+    "keywords": "kontakt anfragen programme partnerschaften publikationen medien rechtliches email"
+  },
+  {
+    "title": "Bildung & Lernen",
+    "url": "/de/education.html",
+    "excerpt": "Überblick über Lernformate zu persischer Sprache, Literatur, Kulturwissen und öffentlicher Bildungsarbeit.",
+    "keywords": "bildung lernen persische sprache literatur kulturwissen workshops vortraege"
+  },
+  {
+    "title": "Kulturelle Brücke",
+    "url": "/de/bridge.html",
+    "excerpt": "Interkultureller Dialog.",
+    "keywords": "bruecke dialog kultur"
+  },
+  {
+    "title": "Tätigkeitsfelder",
+    "url": "/de/activity.html",
+    "excerpt": "Bildung, Kultur und Publikationen.",
+    "keywords": "taetigkeit programme kultur"
   },
   {
     "title": "Willkommen 2026",
     "url": "/de/news/2026-01-welcome.html",
-    "excerpt": "Fahrplan und Schwerpunkte",
+    "excerpt": "Fahrplan und Schwerpunkte.",
     "keywords": "willkommen roadmap 2026"
+  },
+  {
+    "title": "Der 25. Ordibehesht: Gedenktag für Ferdowsi",
+    "url": "/de/news/ferdowsi-day.html",
+    "excerpt": "Ferdowsi als Hüter der persischen Sprache und des kulturellen Gedächtnisses Irans.",
+    "keywords": "Ferdowsi Shahnameh persische Sprache iranische Identität Gedenktag"
   },
   {
     "title": "Bildungsprogramme erweitert",
     "url": "/de/news/2026-02-programs.html",
-    "excerpt": "Neue Bildungsformate",
+    "excerpt": "Neue Bildungsformate.",
     "keywords": "programme bildung"
   },
   {
-    "title": "Kulturelle Bruecke in der Praxis",
+    "title": "Kulturelle Brücke in der Praxis",
     "url": "/de/news/2026-02-cultural-bridge.html",
-    "excerpt": "Highlights der Zusammenarbeit",
+    "excerpt": "Highlights der Zusammenarbeit.",
     "keywords": "bruecke partnerschaften berlin"
   },
   {
     "title": "Saadi und ethische Literatur",
     "url": "/de/news/2026-03-saadi-ethical-literature.html",
-    "excerpt": "Saadi als Stimme ethischer und bildender Literatur",
+    "excerpt": "Saadi als Stimme ethischer und bildender Literatur.",
     "keywords": "saadi ethik literatur persisch"
   },
   {
     "title": "Schiller und humanistisches Denken",
     "url": "/de/news/2026-03-schiller-humanistic-thought.html",
-    "excerpt": "Schiller, aesthetische Bildung und Menschenwuerde",
+    "excerpt": "Schiller, ästhetische Bildung und Menschenwürde.",
     "keywords": "schiller humanismus literatur"
   },
   {
     "title": "Buchnotiz: Der Golestan",
     "url": "/de/news/2026-03-book-note-golestan.html",
-    "excerpt": "Eine kurze Einfuehrung in Saadis Golestan",
+    "excerpt": "Eine kurze Einführung in Saadis Golestan.",
     "keywords": "buchnotiz zusammenfassung golestan saadi"
   },
   {
-    "title": "Literaturgeschichte: Uebersetzung als Bruecke",
+    "title": "Literaturgeschichte: Übersetzung als Brücke",
     "url": "/de/news/2026-03-literary-history-translation.html",
-    "excerpt": "Uebersetzung, kulturelle Erinnerung und Dialog zwischen Sprachen",
+    "excerpt": "Übersetzung, kulturelle Erinnerung und Dialog zwischen Sprachen.",
     "keywords": "literaturgeschichte uebersetzung kultur"
   },
   {
-    "title": "Wochennotiz: Eine Zeile fuer den Dialog",
+    "title": "Wochennotiz: Eine Zeile für den Dialog",
     "url": "/de/news/2026-03-weekly-note-poetry-dialogue.html",
-    "excerpt": "Eine Wochennotiz zu Dichtung und Dialog",
+    "excerpt": "Eine Wochennotiz zu Dichtung und Dialog.",
     "keywords": "wochennotiz zitat gedicht dialog"
   },
   {
     "title": "Kurze Geschichten aus dem Golestan",
     "url": "/de/news/golestan-geschichten.html",
-    "excerpt": "Zehn Nacherzählungen nach Motiven aus Saadis Golestan.",
+    "excerpt": "Zehn Nacherzählungen nach Saadis Golestan.",
     "keywords": "golestan geschichten saadi"
   },
   {
-    "title": "Saadi und Schiller: Ein literarischer Dialog",
+    "title": "Saadi und Schiller: ein literarischer Dialog",
     "url": "/de/news/saadi-schiller-literarischer-dialog.html",
-    "excerpt": "Ein vertiefender Vergleich zu Würde, Schönheit, Bildung und Freiheit.",
-    "keywords": "saadi schiller dialog"
+    "excerpt": "Ein vergleichender Leitfaden zu Würde, Schönheit, Bildung und Freiheit.",
+    "keywords": "saadi schiller literarischer dialog"
   },
   {
     "title": "Persische Wortbibliothek",
     "url": "/de/news/persische-wortbibliothek.html",
     "excerpt": "Dreißig persische Kultur- und Literaturwörter.",
-    "keywords": "persische wörter glossar kultur"
+    "keywords": "persische woerter glossar kultur"
   }
 ]

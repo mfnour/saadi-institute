@@ -2,74 +2,50 @@
   {
     "title": "Home",
     "url": "/en/index.html",
-    "excerpt": "Start here, Saadi, Schiller, stories, word library, and resources.",
-    "keywords": "home saadi schiller stories word library"
+    "excerpt": "Berlin-based cultural and educational institute for Persian language, literature, arts, and cultural dialogue.",
+    "keywords": "home saadi institute berlin persian language literature arts cultural dialogue"
   },
   {
-    "title": "About",
+    "title": "About the Institute",
     "url": "/en/about.html",
-    "excerpt": "Institution profile and mission",
-    "keywords": "about mission nonprofit"
+    "excerpt": "Mission, public-interest orientation, cultural scope, and institutional values in the Berlin and European context.",
+    "keywords": "about mission public interest berlin europe persian literature cultural memory values"
   },
   {
     "title": "Vision & Goals",
     "url": "/en/goals.html",
-    "excerpt": "Strategic goals and values",
+    "excerpt": "Strategic goals and values.",
     "keywords": "vision goals strategy"
   },
   {
     "title": "Programs",
     "url": "/en/programs.html",
-    "excerpt": "Program tracks, enrollment, and FAQ",
-    "keywords": "programs courses enrollment integration"
+    "excerpt": "Planned educational formats in Persian language, literature, arts, workshops, and public learning.",
+    "keywords": "programs education persian language literature arts workshops lectures learning"
   },
   {
-    "title": "Fields of Activity",
-    "url": "/en/activity.html",
-    "excerpt": "Education, culture, and publications",
-    "keywords": "activity programs culture"
+    "title": "Updates",
+    "url": "/en/updates/index.html",
+    "excerpt": "Shared hub for planned events, lectures, articles, publication notes, cultural announcements, and educational news.",
+    "keywords": "updates events lectures articles publication notes cultural announcements educational news"
   },
   {
-    "title": "Education & Integration",
-    "url": "/en/education.html",
-    "excerpt": "Courses and integration support",
-    "keywords": "education integration courses"
+    "title": "Gallery",
+    "url": "/en/gallery.html",
+    "excerpt": "Website imagery and future media archive for event documentation, exhibitions, workshops, lectures, and short videos.",
+    "keywords": "gallery media archive documentation exhibitions workshops lectures visuals videos"
   },
   {
-    "title": "Cultural Bridge",
-    "url": "/en/bridge.html",
-    "excerpt": "Intercultural dialogue work",
-    "keywords": "bridge dialogue culture"
-  },
-  {
-    "title": "Culture, Research & Publications",
+    "title": "Publications",
     "url": "/en/publications.html",
-    "excerpt": "Research profile and publication work",
-    "keywords": "publications research translation"
+    "excerpt": "Essays, translations, educational materials, publication notes, research-oriented articles, and multilingual resources.",
+    "keywords": "publications editorial essays translations educational materials multilingual resources research articles"
   },
   {
     "title": "Resources",
     "url": "/en/resources.html",
-    "excerpt": "Publications, downloads, and impact resources",
+    "excerpt": "Publications, downloads, stories, word library, and institutional resources.",
     "keywords": "resources downloads accessibility reports"
-  },
-  {
-    "title": "Get Involved",
-    "url": "/en/get-involved.html",
-    "excerpt": "Volunteer, partner, and financial support options",
-    "keywords": "volunteer partner support financial support"
-  },
-  {
-    "title": "Accessibility",
-    "url": "/en/accessibility.html",
-    "excerpt": "Accessibility commitments and controls",
-    "keywords": "accessibility contrast readable large text"
-  },
-  {
-    "title": "Contact",
-    "url": "/en/contact.html",
-    "excerpt": "Legal details and contact information",
-    "keywords": "contact legal email"
   },
   {
     "title": "Downloads",
@@ -78,63 +54,99 @@
     "keywords": "downloads resources printable"
   },
   {
-    "title": "Events",
-    "url": "/en/events/index.html",
-    "excerpt": "Upcoming events",
-    "keywords": "events workshop conference salon"
+    "title": "Ferdowsi Shahnameh PDF",
+    "url": "/assets/documents/ferdowsi-shahnameh-en.pdf",
+    "excerpt": "Download the English Shahnameh PDF connected to Ferdowsi Commemoration Day.",
+    "keywords": "Ferdowsi Shahnameh Persian language Iranian identity commemoration day PDF"
   },
   {
-    "title": "News & Articles",
-    "url": "/en/news/index.html",
-    "excerpt": "News, articles, Gulistan stories, word notes, and literary history.",
-    "keywords": "news articles notes gulistan"
+    "title": "Get Involved",
+    "url": "/en/get-involved.html",
+    "excerpt": "Professional pathways for lecture proposals, programming collaboration, volunteering, editorial work, partnerships, and support.",
+    "keywords": "get involved collaboration volunteering workshops editorial translation partnerships support"
+  },
+  {
+    "title": "Accessibility",
+    "url": "/en/accessibility.html",
+    "excerpt": "Accessibility commitments and controls.",
+    "keywords": "accessibility contrast readable large text"
+  },
+  {
+    "title": "Contact & Inquiries",
+    "url": "/en/contact.html",
+    "excerpt": "General, program, partnership, and publication-related contact routes with legal information.",
+    "keywords": "contact inquiries program partnership publication media legal email"
+  },
+  {
+    "title": "Education & Learning",
+    "url": "/en/education.html",
+    "excerpt": "Overview of learning formats in Persian language, literature, cultural knowledge, and public education.",
+    "keywords": "education learning persian language literature cultural knowledge workshops lectures"
+  },
+  {
+    "title": "Cultural Bridge",
+    "url": "/en/bridge.html",
+    "excerpt": "Intercultural dialogue work.",
+    "keywords": "bridge dialogue culture"
+  },
+  {
+    "title": "Fields of Activity",
+    "url": "/en/activity.html",
+    "excerpt": "Education, culture, and publications.",
+    "keywords": "activity programs culture"
   },
   {
     "title": "Welcome to 2026",
     "url": "/en/news/2026-01-welcome.html",
-    "excerpt": "Roadmap and priorities",
+    "excerpt": "Roadmap and priorities.",
     "keywords": "welcome roadmap 2026"
+  },
+  {
+    "title": "The 25th of Ordibehesht: Ferdowsi Commemoration Day",
+    "url": "/en/news/ferdowsi-day.html",
+    "excerpt": "Ferdowsi as guardian of the Persian language and Iranian cultural memory.",
+    "keywords": "Ferdowsi Shahnameh Persian language Iranian identity commemoration day"
   },
   {
     "title": "Education Programs Expanded",
     "url": "/en/news/2026-02-programs.html",
-    "excerpt": "New learning formats",
+    "excerpt": "New learning formats.",
     "keywords": "programs education workshops"
   },
   {
     "title": "Cultural Bridge in Action",
     "url": "/en/news/2026-02-cultural-bridge.html",
-    "excerpt": "Partner collaboration highlights",
+    "excerpt": "Partner collaboration highlights.",
     "keywords": "bridge partnerships berlin"
   },
   {
     "title": "Saadi and Ethical Literature",
     "url": "/en/news/2026-03-saadi-ethical-literature.html",
-    "excerpt": "Saadi as a voice of ethical and educational literature",
+    "excerpt": "Saadi as a voice of ethical and educational literature.",
     "keywords": "saadi ethical literature persian"
   },
   {
     "title": "Schiller and Humanistic Thought",
     "url": "/en/news/2026-03-schiller-humanistic-thought.html",
-    "excerpt": "Schiller, aesthetic education, and human dignity",
+    "excerpt": "Schiller, aesthetic education, and human dignity.",
     "keywords": "schiller humanism literature"
   },
   {
     "title": "Book Note: The Gulistan",
     "url": "/en/news/2026-03-book-note-golestan.html",
-    "excerpt": "A brief introduction to Saadi's Gulistan",
+    "excerpt": "A brief introduction to Saadi's Gulistan.",
     "keywords": "book note summary golestan gulistan saadi"
   },
   {
     "title": "Literary History: Translation as a Bridge",
     "url": "/en/news/2026-03-literary-history-translation.html",
-    "excerpt": "Translation, cultural memory, and dialogue between languages",
+    "excerpt": "Translation, cultural memory, and dialogue between languages.",
     "keywords": "literary history translation culture"
   },
   {
     "title": "Weekly Note: A Line for Dialogue",
     "url": "/en/news/2026-03-weekly-note-poetry-dialogue.html",
-    "excerpt": "A weekly note on poetry and dialogue",
+    "excerpt": "A weekly note on poetry and dialogue.",
     "keywords": "weekly note quote poetry dialogue"
   },
   {
@@ -146,7 +158,7 @@
   {
     "title": "Saadi and Schiller: A Literary Dialogue",
     "url": "/en/news/saadi-schiller-literary-dialogue.html",
-    "excerpt": "A deeper comparative guide to dignity, beauty, education, and freedom.",
+    "excerpt": "A comparative guide to dignity, beauty, education, and freedom.",
     "keywords": "saadi schiller literary dialogue"
   },
   {

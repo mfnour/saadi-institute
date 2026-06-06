@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const endpoint = (window.SAADI_CONFIG.contactEndpoint || '').trim();
   const placeholder = !endpoint || endpoint.includes('XXXXXXXX');
   if (placeholder && notice) {
-    notice.innerHTML = notice.dataset.fallback || 'Form endpoint not configured.';
+    notice.textContent = notice.dataset.fallback || 'Form endpoint not configured.';
   }
   const setError = (name, msg) => {
     const el = form.querySelector(`[data-error="${name}"]`);

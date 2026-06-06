@@ -21,13 +21,13 @@ IGNORED_PARTS = {
     'build',
 }
 TEXT_SUFFIXES = {'.html', '.json', '.js', '.css', '.md', '.txt', '.xml'}
-LEGAL_SUFFIX_PATTERNS = (
-    'Saadi Institute ' + 'g' + 'UG',
-    'g' + 'UG',
-    'gemeinnützige Unternehmer' + 'gesellschaft',
-    'gemeinnuet' + 'zig',
-    'haftungs' + 'beschränkt',
-    'haftungs' + 'beschraenkt',
+REQUIRED_LEGAL_LINES = (
+    'Saadi Institute gUG (haftungsbeschränkt)',
+    'Amtsgericht Charlottenburg (zu HRB 279861 B)',
+    'Handelsregister: Hardenbergstr. 31, 10623 Berlin',
+    'Vereinsregister: Amtsgerichtsplatz 1, 14057 Berlin',
+    'Frankfurter Allee 154',
+    '10365 Berlin',
 )
 DOWNLOAD_RE = re.compile(r'^downloads/.+-(en|de|fa)\.html$')
 SPILLOVER_TERMS = {
@@ -165,11 +165,6 @@ def main() -> int:
             errors.append(f"Deploy artifact should not be committed: {rel}")
         if name == 'package-lock.json' and not has_package_json:
             errors.append(f"package-lock.json exists without package.json: {rel}")
-        if path.suffix.lower() in TEXT_SUFFIXES:
-            text = path.read_text(encoding='utf-8', errors='ignore')
-            for token in LEGAL_SUFFIX_PATTERNS:
-                if token in text:
-                    errors.append(f"Legal suffix still present ({token}): {rel}")
 
     for file_path in iter_html_files():
         rel = file_path.relative_to(ROOT).as_posix()
@@ -178,6 +173,9 @@ def main() -> int:
         rel_lang = content_lang(rel)
 
         if rel.startswith(LANG_PREFIXES):
+            for legal_line in REQUIRED_LEGAL_LINES:
+                if legal_line not in text:
+                    errors.append(f"Missing official legal footer line ({legal_line}): {rel}")
             if 'rel="canonical"' not in text:
                 errors.append(f"Missing canonical: {rel}")
             if '<h1' not in text:

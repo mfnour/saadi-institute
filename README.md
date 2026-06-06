@@ -14,19 +14,19 @@ Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting,
 - `downloads/` printable static resources
 - `data/*-search.json` per-language search index
 
-## Add a new News & Articles post
+## Add a new article/update
 1. Copy one of the existing files in `/<lang>/news/` (e.g. `2026-01-welcome.html`).
 2. Rename it to your date slug format: `YYYY-MM-topic.html`.
 3. Edit title/date/body in that file.
-4. Add a card entry to `/<lang>/news/index.html` linking to the new post.
+4. Add a card entry to `/<lang>/updates/index.html` linking to the new post.
 5. Optionally add it to `data/<lang>-search.json`.
 
 ## Add a new Event
 1. Copy `/<lang>/events/event-template.html`.
 2. Rename to a dated slug (e.g. `2026-09-dialogue.html`).
 3. Fill title, date/time, location, speaker section, registration deadline and details.
-4. Add a card item to `/<lang>/events/index.html`.
-5. Add `data-event-date`, `data-event-type`, and `data-event-type-label` on the event card so calendar highlights/filtering work.
+4. Add a card item to `/<lang>/updates/index.html`.
+5. Add `data-filter-type="event"`, `data-event-date`, `data-event-type`, and `data-event-type-label` on the event card so tabs, calendar highlights, and filtering work.
 6. Fill the `data-event-calendar` block on the event page for Google/ICS export buttons.
 7. Optionally add the event page to `data/<lang>-search.json`.
 
@@ -79,13 +79,14 @@ GitHub Pages may take a few minutes to publish. The HTML links are relative so t
 
 ## Deploy archive hygiene
 - Deploy ZIPs should contain only the static website files needed by the host.
-- Exclude `.git`, `__MACOSX`, `.DS_Store`, AppleDouble files such as `._*`, `*.zip`, `node_modules`, `vendor`, `.venv`, `dist`, `build`, and other local-only artifacts.
+- Exclude `.git`, `__MACOSX`, `.DS_Store`, AppleDouble files such as `._*`, `*.zip`, `node_modules`, `vendor`, `.venv`, `dist`, `build`, cache folders, temp folders, and other local-only artifacts.
 - If creating a ZIP from the parent directory, use a clean archive command such as:
 
 ```bash
 zip -r saadi-institute-clean.zip saadi-institute \
   -x "*/.git/*" "*/__MACOSX/*" "*/.DS_Store" "*/._*" "*.zip" \
-     "*/node_modules/*" "*/vendor/*" "*/.venv/*" "*/dist/*" "*/build/*"
+     "*/node_modules/*" "*/vendor/*" "*/.venv/*" "*/dist/*" "*/build/*" \
+     "*/cache/*" "*/tmp/*" "*/temp/*"
 ```
 
 - Do not upload the local Git repository or macOS metadata folders to shared hosting.

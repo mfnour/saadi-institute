@@ -31,6 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
       downloads: 'دانلودها',
       events: 'رویدادها',
       news: 'اخبار و مطالب',
+      updates: 'اخبار و رویدادها',
+      gallery: 'گالری',
       thanks: 'سپاسگزاریم. لطفا ایمیل آماده‌شده را ارسال کنید.',
       menu: 'منو',
       nav: 'پیمایش اصلی',
@@ -46,8 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
       navHome: 'خانه',
       navAbout: 'درباره',
       navPrograms: 'برنامه ها',
-      navEvents: 'رویدادها',
-      navNews: 'اخبار و مطالب',
+      navUpdates: 'اخبار و رویدادها',
+      navGallery: 'گالری',
       navResources: 'منابع',
       navInvolved: 'مشارکت',
       navContact: 'تماس',
@@ -94,6 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
       downloads: 'Downloads',
       events: 'Veranstaltungen',
       news: 'Artikel & Neuigkeiten',
+      updates: 'Aktuelles',
+      gallery: 'Galerie',
       thanks: 'Danke. Bitte senden Sie die vorbereitete E-Mail ab.',
       menu: 'Menü',
       nav: 'Hauptnavigation',
@@ -109,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
       navHome: 'Start',
       navAbout: 'Über uns',
       navPrograms: 'Programme',
-      navEvents: 'Veranstaltungen',
-      navNews: 'Artikel & Neuigkeiten',
+      navUpdates: 'Aktuelles',
+      navGallery: 'Galerie',
       navResources: 'Ressourcen',
       navInvolved: 'Mitmachen',
       navContact: 'Kontakt',
@@ -157,6 +161,8 @@ document.addEventListener('DOMContentLoaded', () => {
       downloads: 'Downloads',
       events: 'Events',
       news: 'News & Articles',
+      updates: 'Updates',
+      gallery: 'Gallery',
       thanks: 'Thanks. Please send the prepared email.',
       menu: 'Menu',
       nav: 'Main navigation',
@@ -172,8 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
       navHome: 'Home',
       navAbout: 'About',
       navPrograms: 'Programs',
-      navEvents: 'Events',
-      navNews: 'News & Articles',
+      navUpdates: 'Updates',
+      navGallery: 'Gallery',
       navResources: 'Resources',
       navInvolved: 'Get Involved',
       navContact: 'Contact',
@@ -246,6 +252,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const localizedFileMap = {
+    'gallery.html': { fa: 'gallery.html', de: 'gallery.html', en: 'gallery.html' },
+    'updates/index.html': { fa: 'updates/index.html', de: 'updates/index.html', en: 'updates/index.html' },
+    'events/index.html': { fa: 'updates/index.html', de: 'updates/index.html', en: 'updates/index.html' },
+    'news/index.html': { fa: 'updates/index.html', de: 'updates/index.html', en: 'updates/index.html' },
     'news/gulistan-stories.html': { fa: 'news/golestan-stories.html', de: 'news/golestan-geschichten.html', en: 'news/gulistan-stories.html' },
     'news/golestan-stories.html': { fa: 'news/golestan-stories.html', de: 'news/golestan-geschichten.html', en: 'news/gulistan-stories.html' },
     'news/golestan-geschichten.html': { fa: 'news/golestan-stories.html', de: 'news/golestan-geschichten.html', en: 'news/gulistan-stories.html' },
@@ -388,8 +398,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'home', href: 'index.html', label: i18n.fa.navHome },
       { key: 'about', href: 'about.html', label: i18n.fa.navAbout },
       { key: 'programs', href: 'programs.html', label: i18n.fa.navPrograms },
-      { key: 'events', href: 'events/index.html', label: i18n.fa.navEvents },
-      { key: 'news', href: 'news/index.html', label: i18n.fa.navNews },
+      { key: 'updates', href: 'updates/index.html', label: i18n.fa.navUpdates },
+      { key: 'gallery', href: 'gallery.html', label: i18n.fa.navGallery },
       { key: 'resources', href: 'resources.html', label: i18n.fa.navResources },
       { key: 'involved', href: 'get-involved.html', label: i18n.fa.navInvolved },
       { key: 'contact', href: 'contact.html', label: i18n.fa.navContact }
@@ -398,8 +408,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'home', href: 'index.html', label: i18n.de.navHome },
       { key: 'about', href: 'about.html', label: i18n.de.navAbout },
       { key: 'programs', href: 'programs.html', label: i18n.de.navPrograms },
-      { key: 'events', href: 'events/index.html', label: i18n.de.navEvents },
-      { key: 'news', href: 'news/index.html', label: i18n.de.navNews },
+      { key: 'updates', href: 'updates/index.html', label: i18n.de.navUpdates },
+      { key: 'gallery', href: 'gallery.html', label: i18n.de.navGallery },
       { key: 'resources', href: 'resources.html', label: i18n.de.navResources },
       { key: 'involved', href: 'get-involved.html', label: i18n.de.navInvolved },
       { key: 'contact', href: 'contact.html', label: i18n.de.navContact }
@@ -408,8 +418,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'home', href: 'index.html', label: i18n.en.navHome },
       { key: 'about', href: 'about.html', label: i18n.en.navAbout },
       { key: 'programs', href: 'programs.html', label: i18n.en.navPrograms },
-      { key: 'events', href: 'events/index.html', label: i18n.en.navEvents },
-      { key: 'news', href: 'news/index.html', label: i18n.en.navNews },
+      { key: 'updates', href: 'updates/index.html', label: i18n.en.navUpdates },
+      { key: 'gallery', href: 'gallery.html', label: i18n.en.navGallery },
       { key: 'resources', href: 'resources.html', label: i18n.en.navResources },
       { key: 'involved', href: 'get-involved.html', label: i18n.en.navInvolved },
       { key: 'contact', href: 'contact.html', label: i18n.en.navContact }
@@ -432,8 +442,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const file = current.file;
     if (file === 'about.html') return 'about';
     if (file === 'contact.html') return 'contact';
-    if (file.startsWith('events/')) return 'events';
-    if (file.startsWith('news/')) return 'news';
+    if (file.startsWith('updates/') || file.startsWith('events/') || file.startsWith('news/')) return 'updates';
+    if (file === 'gallery.html') return 'gallery';
     if (file === 'resources.html' || file === 'publications.html' || file === 'downloads.html' || file === 'bridge.html' || file === 'accessibility.html') return 'resources';
     if (file === 'programs.html' || file === 'education.html' || file === 'activity.html' || file === 'goals.html') return 'programs';
     if (file === 'get-involved.html') return 'involved';
@@ -511,16 +521,33 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.hidden = true;
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = `<div class="search-panel" role="document">
-      <div class="search-head"><h2>${langPack.search}</h2><button type="button" class="search-close">${langPack.close}</button></div>
-      <input class="search-input" type="search" placeholder="${langPack.placeholder}" aria-label="${langPack.search}">
-      <div class="search-results" aria-live="polite"></div>
-    </div>`;
+    const panel = document.createElement('div');
+    panel.className = 'search-panel';
+    panel.setAttribute('role', 'document');
+    const head = document.createElement('div');
+    head.className = 'search-head';
+    const searchTitle = document.createElement('h2');
+    searchTitle.textContent = langPack.search;
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'search-close';
+    closeButton.textContent = langPack.close;
+    head.append(searchTitle, closeButton);
+    const searchInput = document.createElement('input');
+    searchInput.className = 'search-input';
+    searchInput.type = 'search';
+    searchInput.placeholder = langPack.placeholder;
+    searchInput.setAttribute('aria-label', langPack.search);
+    const searchResults = document.createElement('div');
+    searchResults.className = 'search-results';
+    searchResults.setAttribute('aria-live', 'polite');
+    panel.append(head, searchInput, searchResults);
+    modal.appendChild(panel);
     document.body.appendChild(modal);
 
-    const input = modal.querySelector('.search-input');
-    const closeBtn = modal.querySelector('.search-close');
-    const results = modal.querySelector('.search-results');
+    const input = searchInput;
+    const closeBtn = closeButton;
+    const results = searchResults;
     let index = [];
 
     fetch(`${getBasePrefix()}/data/${current.lang || 'en'}-search.json`)
@@ -534,8 +561,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderResults = (term) => {
       const q = term.trim().toLowerCase();
+      results.replaceChildren();
       if (!q) {
-        results.innerHTML = '';
         return;
       }
       const matches = index
@@ -543,13 +570,26 @@ document.addEventListener('DOMContentLoaded', () => {
         .slice(0, 8);
 
       if (!matches.length) {
-        results.innerHTML = `<p>${langPack.noResults}</p>`;
+        const empty = document.createElement('p');
+        empty.textContent = langPack.noResults;
+        results.appendChild(empty);
         return;
       }
 
-      results.innerHTML = `<h3>${langPack.resultsTitle}</h3>${matches
-        .map((item) => `<article class="search-hit"><a href="${toPrefixedUrl(item.url)}">${item.title}</a><p>${item.excerpt}</p></article>`)
-        .join('')}`;
+      const heading = document.createElement('h3');
+      heading.textContent = langPack.resultsTitle;
+      results.appendChild(heading);
+      matches.forEach((item) => {
+        const article = document.createElement('article');
+        article.className = 'search-hit';
+        const link = document.createElement('a');
+        link.href = toPrefixedUrl(item.url);
+        link.textContent = item.title || '';
+        const excerpt = document.createElement('p');
+        excerpt.textContent = item.excerpt || '';
+        article.append(link, excerpt);
+        results.appendChild(article);
+      });
     };
 
     const getFocusables = () => [...modal.querySelectorAll('button, input, a, [tabindex]:not([tabindex="-1"])')];
@@ -761,6 +801,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const emptyNotice = hub.querySelector('[data-events-empty]');
 
+    const applyCompositeVisibility = (card) => {
+      const tabVisible = card.dataset.tabVisible !== 'false';
+      const eventVisible = card.dataset.eventVisible !== 'false';
+      card.hidden = !(tabVisible && eventVisible);
+    };
+
+    cards.forEach((card) => {
+      if (!card.dataset.tabVisible) card.dataset.tabVisible = 'true';
+      card.dataset.eventVisible = 'true';
+    });
+
     const applyFilters = () => {
       const monthValue = monthFilter.value;
       const typeValue = typeFilter.value;
@@ -773,7 +824,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const monthMatch = monthValue === 'all' || date.startsWith(monthValue);
         const typeMatch = typeValue === 'all' || type === typeValue;
         const visible = monthMatch && typeMatch;
-        card.hidden = !visible;
+        card.dataset.eventVisible = String(visible);
+        applyCompositeVisibility(card);
         if (visible) {
           visibleCount += 1;
           if (/^\d{4}-\d{2}-\d{2}$/.test(date)) visibleDays.add(date);
@@ -800,6 +852,50 @@ document.addEventListener('DOMContentLoaded', () => {
     typeFilter.addEventListener('change', applyFilters);
 
     applyFilters();
+  });
+
+  document.querySelectorAll('[data-filter-group]').forEach((group) => {
+    const targetSelector = group.getAttribute('data-filter-target');
+    const target = targetSelector ? document.querySelector(targetSelector) : group.nextElementSibling;
+    if (!target) return;
+    const items = [...target.querySelectorAll('[data-filter-type]')];
+    const buttons = [...group.querySelectorAll('[data-filter-value]')];
+    if (!items.length || !buttons.length) return;
+
+    const applyCompositeVisibility = (item) => {
+      const tabVisible = item.dataset.tabVisible !== 'false';
+      const eventVisible = item.dataset.eventVisible !== 'false';
+      item.hidden = !(tabVisible && eventVisible);
+    };
+
+    items.forEach((item) => {
+      item.dataset.tabVisible = 'true';
+      if (item.hasAttribute('data-event-date') && !item.dataset.eventVisible) item.dataset.eventVisible = 'true';
+    });
+
+    const applyFilter = (value) => {
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const type = item.getAttribute('data-filter-type') || '';
+        const visible = value === 'all' || type === value;
+        item.dataset.tabVisible = String(visible);
+        applyCompositeVisibility(item);
+        if (!item.hidden) visibleCount += 1;
+      });
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-filter-value') === value));
+      });
+      const emptySelector = group.getAttribute('data-filter-empty');
+      const empty = emptySelector ? document.querySelector(emptySelector) : null;
+      if (empty) empty.hidden = visibleCount !== 0;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => applyFilter(button.getAttribute('data-filter-value') || 'all'));
+    });
+
+    const active = buttons.find((button) => button.getAttribute('aria-pressed') === 'true') || buttons[0];
+    applyFilter(active.getAttribute('data-filter-value') || 'all');
   });
 
   document.querySelectorAll('.newsletter-form').forEach((form) => {
@@ -968,8 +1064,8 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     [
       ['downloads.html', langPack.downloads],
-      ['events/', langPack.events],
-      ['news/', langPack.news],
+      ['updates/', langPack.updates],
+      ['gallery.html', langPack.gallery],
       ['get-involved.html', langPack.getInvolved],
       ['accessibility.html', langPack.accessibility]
     ].forEach(([target, label]) => {
@@ -1001,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Saadi Institute//Events//EN',
+      'PRODID:-//Saadi Institute (gUG)//Updates//EN',
       'BEGIN:VEVENT',
       `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@saadi-institute.de`,
       `DTSTAMP:${dtstamp}`,

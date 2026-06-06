@@ -1,1 +1,58 @@
-body{font-family:"Vazirmatn",Tahoma,"Noto Naskh Arabic",sans-serif;} .header-inner{flex-direction:row-reverse;} .footer-grid{direction:rtl;} .cta-group{justify-content:flex-start;}
+body{font-family:"Vazirmatn",Tahoma,"Noto Naskh Arabic",sans-serif;}
+h1,h2,h3{
+  font-family:"Vazirmatn",Tahoma,"Noto Naskh Arabic",sans-serif;
+  letter-spacing:0;
+}
+.post-content h1,
+.hero-slider .slide-content h2{
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.header-inner{flex-direction:row-reverse;}
+.footer-grid{direction:rtl;}
+.cta-group{justify-content:flex-start;}
+
+@media (max-width: 520px){
+  .container{
+    width:calc(100vw - 2rem);
+    max-width:calc(100vw - 2rem);
+    margin-inline:1rem;
+  }
+  main .container,
+  footer .container{
+    margin-left:1rem !important;
+    margin-right:1rem !important;
+  }
+  .header-inner{
+    width:calc(100% - 1rem);
+    flex-direction:row;
+    justify-content:flex-start;
+    overflow:hidden;
+  }
+  .brand{
+    flex:0 1 auto;
+    min-width:0;
+  }
+  .brand span{
+    display:none;
+  }
+  .brand img{
+    max-width:76px;
+  }
+  .lang-switch{
+    flex:0 1 6rem;
+    min-width:0;
+  }
+  .search-trigger,
+  .a11y-trigger{
+    flex:0 1 auto;
+    max-width:calc(50vw - 1rem);
+  }
+  .lang-buttons{
+    flex-wrap:wrap;
+  }
+  .post-content h1{
+    font-size:1.45rem;
+    line-height:1.45;
+  }
+}
