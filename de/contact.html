@@ -97,31 +97,32 @@
       </div>
       <h2>Nachricht senden</h2>
       <p>Wenn Ihre Nachricht ein konkretes Programm oder eine Zusammenarbeit betrifft, helfen Angaben zu Sprache, Zielgruppe und Zeitraum.</p>
-      <form class="card" data-contact-form data-fallback-email="info@saadi-institute.com" data-err-required="Dieses Feld ist erforderlich." data-err-email="Bitte eine gültige E-Mail-Adresse eingeben." data-success="Vielen Dank. Ihre Nachricht wurde gesendet." data-fail="Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt per E-Mail." data-no-endpoint="Formular-Endpunkt ist nicht konfiguriert; Ihr E-Mail-Programm wurde geöffnet.">
+      <p class="helper-text">Beim Klicken wird Ihre Nachricht im E-Mail-Programm vorbereitet, damit Sie sie senden können.</p>
+      <form class="card" data-contact-form novalidate data-fallback-email="info@saadi-institute.com" data-err-required="Dieses Feld ist erforderlich." data-err-email="Bitte eine gültige E-Mail-Adresse eingeben." data-mailto-ready="E-Mail vorbereitet. Falls kein E-Mail-Programm geöffnet wird, schreiben Sie bitte direkt an info@saadi-institute.com.">
         <div class="grid-2">
           <div class="field">
             <label for="contact-name">Name</label>
             <input id="contact-name" name="name" type="text" required>
-            <small data-error="name"></small>
+            <small data-error="name" aria-live="polite"></small>
           </div>
           <div class="field">
             <label for="contact-email">E-Mail</label>
             <input id="contact-email" name="email" type="email" required>
-            <small data-error="email"></small>
+            <small data-error="email" aria-live="polite"></small>
           </div>
         </div>
         <div class="field">
           <label for="contact-subject">Betreff</label>
           <input id="contact-subject" name="subject" type="text" required>
-          <small data-error="subject"></small>
+          <small data-error="subject" aria-live="polite"></small>
         </div>
         <div class="field">
           <label for="contact-message">Nachricht</label>
           <textarea id="contact-message" name="message" required></textarea>
-          <small data-error="message"></small>
+          <small data-error="message" aria-live="polite"></small>
         </div>
-        <button class="btn primary" type="submit">Nachricht senden</button>
-        <p class="notice" data-form-notice data-fallback="Formular-Endpunkt ist nicht konfiguriert. Kontakt per E-Mail ist möglich."></p>
+        <button class="btn primary" type="submit">E-Mail vorbereiten</button>
+        <p class="notice" data-form-notice aria-live="polite">Falls kein E-Mail-Programm geöffnet wird, schreiben Sie bitte direkt an <a href="mailto:info@saadi-institute.com">info@saadi-institute.com</a>.</p>
       </form>
     </div>
   </section>
@@ -139,7 +140,7 @@
     </div>
     <div class="site-footer__meta">
       <p class="site-footer__copyright">© 2026 Saadi Institute. Alle Rechte vorbehalten.</p>
-      <p class="site-footer__credit">Entwicklung und Umsetzung: <a href="https://kamranboroomand.ir" rel="author noopener">Kamran Boroomand</a>.</p>
+      <p class="site-footer__credit">Entwicklung und Umsetzung: <a class="site-footer__developer" href="https://kamranboroomand.ir" rel="author noopener"><img src="/assets/icons/razorbill-footer.png" alt="" aria-hidden="true" class="site-footer__developer-icon"><span>Kamran Boroomand</span></a>.</p>
     </div>
     <nav class="footer-links site-footer__links" aria-label="Fußzeilennavigation">
       <a href="/de/contact.html">Kontakt</a>

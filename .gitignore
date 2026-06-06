@@ -3,6 +3,12 @@
 __MACOSX/
 *.zip
 node_modules/
+test-results/
+playwright-report/
+playwright/.cache/
+screenshots/
+*.webm
+*.trace.zip
 vendor/
 .venv/
 dist/

@@ -10,17 +10,13 @@ This repository currently ships as a dependency-free static website hosted and d
 - Resend or Cloudflare Email Service for outgoing administrative emails.
 - Optional newsletter provider later, only after the newsletter workflow and consent handling are approved.
 
-## Future Endpoints
+## Future Server Routes
 
-- `POST /api/support`
-  - Accept support/contact/payment form data.
-  - Validate allowed origins and required fields.
-  - Validate optional receipt/payment proof files before storing them in R2.
-  - Send an administrative notification email.
-- `POST /api/newsletter`
-  - Accept newsletter registration requests after consent language and provider choice are finalized.
-  - Validate email addresses and origin.
-  - Forward the registration to the selected newsletter system or store it in the approved backend.
+No concrete public route names are active or reserved in the static site. If backend work is approved later, route names should be chosen as part of that implementation plan. Possible future flows include:
+
+- Support/contact/payment inquiry handling with server-side validation.
+- Optional receipt/payment proof storage after privacy and retention rules are approved.
+- Newsletter registration only after consent language and provider choice are approved.
 
 ## Future Environment Variables
 
@@ -35,6 +31,6 @@ This repository currently ships as a dependency-free static website hosted and d
 
 ## Static Site Placeholders
 
-The current website uses placeholder flags in `js/main.js`, including `newsletterEnabled`, `newsletterEndpoint`, `receiptUploadEnabled`, and `supportEndpoint`. With the default configuration, newsletter registration and receipt upload stay disabled and users are instructed to contact the institute by email.
+The current website uses mailto fallbacks in `js/form.js` and `js/main.js`. Contact and support forms prepare an email in the visitor's email app, and newsletter signup remains a placeholder with a direct email fallback.
 
 Do not add real backend behavior to the static site until Cloudflare Functions or Worker code, storage, spam protection, email service, privacy copy, and required secrets are implemented and reviewed together.

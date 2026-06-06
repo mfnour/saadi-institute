@@ -19,8 +19,13 @@ IGNORED_PARTS = {
     '.venv',
     'dist',
     'build',
+    'playwright-report',
+    'test-results',
 }
 TEXT_SUFFIXES = {'.html', '.json', '.js', '.css', '.md', '.txt', '.xml'}
+LEGACY_PUBLIC_EMAIL = 'info@saadi-institute' + '.de'
+FAKE_NEWSLETTER_EMAIL = 'you@' + 'example.com'
+NEWSLETTER_API_PATH = '/api/' + 'newsletter'
 REQUIRED_LEGAL_LINES = (
     'Saadi Institute gUG (haftungsbeschränkt)',
     'Amtsgericht Charlottenburg (zu HRB 279861 B)',
@@ -54,6 +59,20 @@ DOWNLOAD_LABELS = {
     'en': ('Back to downloads', 'Print resource'),
     'de': ('Zurück zu den Downloads', 'Ressource drucken'),
     'fa': ('بازگشت به دانلودها', 'چاپ منبع'),
+}
+NEWSLETTER_EXPECTED = {
+    'en/index.html': {
+        'text': 'Newsletter registration will be added later. Until then, you can request updates by email.',
+        'href': 'mailto:info@saadi-institute.com?subject=Saadi%20Institute%20newsletter%20request',
+    },
+    'de/index.html': {
+        'text': 'Die Newsletter-Anmeldung wird später ergänzt. Bis dahin können Sie Updates per E-Mail anfragen.',
+        'href': 'mailto:info@saadi-institute.com?subject=Newsletter-Anfrage%20Saadi%20Institute',
+    },
+    'fa/index.html': {
+        'text': 'ثبت‌نام خبرنامه ایمیلی بعداً فعال می‌شود. تا آن زمان، می‌توانید درخواست دریافت خبرها را از طریق ایمیل ارسال کنید.',
+        'href': 'mailto:info@saadi-institute.com?subject=درخواست عضویت در خبرنامه انستیتو سعدی',
+    },
 }
 DOWNLOAD_MIN_ARTICLES = {
     'gulistan-stories': 13,
@@ -253,6 +272,38 @@ def main() -> int:
             errors.append(f"Unused slider.js include: {rel}")
         if 'form.js' in text and 'data-contact-form' not in text:
             errors.append(f"Unused form.js include: {rel}")
+
+        if rel in NEWSLETTER_EXPECTED:
+            expected = NEWSLETTER_EXPECTED[rel]
+            if expected['text'] not in text_visible:
+                errors.append(f"Newsletter placeholder copy does not match approved text: {rel}")
+            if expected['href'] not in text:
+                errors.append(f"Newsletter mailto does not match approved subject: {rel}")
+            newsletter_heading = re.search(r'<h2[^>]*>\s*(?:Newsletter|خبرنامه)\s*</h2>', text, flags=re.IGNORECASE)
+            section_start = text.rfind('<section', 0, newsletter_heading.start()) if newsletter_heading else -1
+            section_end = text.find('</section>', newsletter_heading.end()) if newsletter_heading else -1
+            newsletter_html = text[section_start:section_end + len('</section>')] if section_start != -1 and section_end != -1 else ''
+            if newsletter_heading is None or not newsletter_html:
+                errors.append(f"Newsletter placeholder section missing: {rel}")
+            has_legacy_markup = any(marker in newsletter_html for marker in ('<form', '<input', '<button', FAKE_NEWSLETTER_EMAIL))
+            has_disabled_control = re.search(r'\sdisabled(?:\s|=|>)', newsletter_html, flags=re.IGNORECASE) is not None
+            if has_legacy_markup or has_disabled_control:
+                errors.append(f"Newsletter placeholder contains legacy form artifact: {rel}")
+            if 'data-newsletter-email' in newsletter_html:
+                errors.append(f"Newsletter placeholder depends on JS href rewriting: {rel}")
+
+        if 'class="site-footer"' in text:
+            if 'class="site-footer__developer"' not in text:
+                errors.append(f"Footer developer link missing class: {rel}")
+            if 'class="site-footer__developer-icon"' not in text:
+                errors.append(f"Footer developer icon missing: {rel}")
+            if 'src="/assets/icons/razorbill-footer.png"' not in text:
+                errors.append(f"Footer Razorbill icon must use root asset path: {rel}")
+            if 'alt="" aria-hidden="true"' not in text:
+                errors.append(f"Footer decorative icon missing empty alt/aria-hidden: {rel}")
+            if re.search(r'<a[^>]*class="site-footer__developer"[^>]*target="_blank"', text, flags=re.IGNORECASE):
+                errors.append(f"Footer developer link should not open a new tab: {rel}")
+
         # Baseline SEO metadata checks for all pages.
         required_markers = (
             'meta name="description"',
@@ -281,6 +332,18 @@ def main() -> int:
             target = resolve_target(file_path, href)
             if not target_exists(target):
                 errors.append(f"Broken link in {rel}: {href}")
+
+    for path in all_files:
+        if path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        text = path.read_text(encoding='utf-8')
+        if LEGACY_PUBLIC_EMAIL in text:
+            errors.append(f"Legacy public email remains: {rel}")
+        if FAKE_NEWSLETTER_EMAIL in text:
+            errors.append(f"Fake newsletter email placeholder remains: {rel}")
+        if NEWSLETTER_API_PATH in text:
+            errors.append(f"Newsletter API endpoint must not be added: {rel}")
 
     if errors:
         print('Site checks failed:')

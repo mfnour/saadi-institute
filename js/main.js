@@ -1,9 +1,4 @@
 window.SAADI_CONFIG = {
-  newsletterEnabled: false,
-  newsletterEndpoint: '',
-  newsletterFallbackEmail: 'info@saadi-institute.com',
-  receiptUploadEnabled: false,
-  supportEndpoint: '',
   supportFallbackEmail: 'info@saadi-institute.com',
   ...(window.SAADI_CONFIG || {})
 };
@@ -68,14 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
       a11yHighContrast: 'کنتراست بالا',
       a11yReaderMode: 'حالت خواندن',
       a11yClose: 'بستن',
-      newsletterConsent: 'لطفا با دریافت خبرنامه موافقت کنید.',
       invalidEmail: 'ایمیل معتبر وارد کنید.',
-      newsletterSoon: 'ثبت‌نام خبرنامه به‌زودی در دسترس خواهد بود. تا آن زمان، اگر مایل به دریافت به‌روزرسانی‌ها هستید لطفا از طریق ایمیل با ما تماس بگیرید.',
-      newsletterSubmitted: 'درخواست خبرنامه ارسال شد.',
-      newsletterFailed: 'ثبت‌نام خبرنامه تکمیل نشد. لطفاً از طریق ایمیل با ما تماس بگیرید.',
       supportInvalid: 'لطفا مبلغ و نوع حمایت را انتخاب کنید.',
       supportReady: 'ایمیل حمایت آماده شد. لطفا آن را ارسال کنید و در صورت وجود، رسید یا گواهی پرداخت را به همان ایمیل پیوست کنید.',
-      supportUploadSoon: 'بارگذاری آنلاین رسید پرداخت به‌زودی در دسترس خواهد بود. فعلا لطفا رسید یا گواهی پرداخت را از طریق ایمیل برای ما ارسال کنید.',
+      supportUploadSoon: 'لطفاً رسید یا گواهی پرداخت را در برنامه ایمیل خود پیوست کنید یا جداگانه از طریق ایمیل برای ما بفرستید.',
       supportEmailSubject: 'درخواست حمایت',
       supportEmailMode: 'نوع حمایت',
       supportEmailAmount: 'مبلغ / چارچوب بودجه',
@@ -133,14 +124,10 @@ document.addEventListener('DOMContentLoaded', () => {
       a11yHighContrast: 'Hoher Kontrast',
       a11yReaderMode: 'Lesemodus',
       a11yClose: 'Schließen',
-      newsletterConsent: 'Bitte stimmen Sie dem Newsletter zu.',
       invalidEmail: 'Bitte eine gültige E-Mail eingeben.',
-      newsletterSoon: 'Die Newsletter-Anmeldung wird bald verfügbar sein. Bis dahin kontaktieren Sie uns bitte per E-Mail, wenn Sie Updates erhalten möchten.',
-      newsletterSubmitted: 'Ihre Newsletter-Anfrage wurde gesendet.',
-      newsletterFailed: 'Die Newsletter-Anmeldung konnte nicht abgeschlossen werden. Bitte kontaktieren Sie uns per E-Mail.',
       supportInvalid: 'Bitte Betrag und Art der Unterstützung auswählen.',
       supportReady: 'Die E-Mail zur Unterstützung ist vorbereitet. Bitte senden Sie sie ab und fügen Sie, falls vorhanden, den Zahlungsnachweis manuell bei.',
-      supportUploadSoon: 'Der Online-Upload von Zahlungsnachweisen wird bald verfügbar sein. Bitte senden Sie Ihren Zahlungsnachweis bis dahin per E-Mail.',
+      supportUploadSoon: 'Bitte fügen Sie den Zahlungsnachweis im E-Mail-Programm bei oder senden Sie ihn gesondert per E-Mail.',
       supportEmailSubject: 'Unterstützungsanfrage',
       supportEmailMode: 'Art der Unterstützung',
       supportEmailAmount: 'Betrag / Budgetrahmen',
@@ -198,14 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
       a11yHighContrast: 'High contrast',
       a11yReaderMode: 'Reader mode',
       a11yClose: 'Close',
-      newsletterConsent: 'Please consent to receiving updates.',
       invalidEmail: 'Please enter a valid email address.',
-      newsletterSoon: 'Newsletter registration will be available soon. Until then, please contact us by email if you would like to receive updates.',
-      newsletterSubmitted: 'Newsletter request sent.',
-      newsletterFailed: 'Newsletter registration could not be completed. Please contact us by email.',
       supportInvalid: 'Please choose an amount and support type.',
       supportReady: 'Support email prepared. Please send it and manually attach or send the payment receipt/proof if available.',
-      supportUploadSoon: 'Online receipt upload will be available soon. For now, please send your payment receipt/payment proof by email.',
+      supportUploadSoon: 'Please attach the payment receipt/proof in your email app or send it separately by email.',
       supportEmailSubject: 'Support request',
       supportEmailMode: 'Support type',
       supportEmailAmount: 'Amount / Budget frame',
@@ -898,94 +881,9 @@ document.addEventListener('DOMContentLoaded', () => {
     applyFilter(active.getAttribute('data-filter-value') || 'all');
   });
 
-  document.querySelectorAll('.newsletter-form').forEach((form) => {
-    const emailInput = form.querySelector('input[type="email"]');
-    const consent = form.querySelector('[name="newsletter-consent"]');
-    const saveCheck = form.querySelector('[name="newsletter-save"]');
-    const submitButton = form.querySelector('[type="submit"]');
-    const emailFallback = form.querySelector('[data-newsletter-email]');
-    const message = form.querySelector('.newsletter-message');
-    const key = `saadi-newsletter-${current.lang || 'en'}`;
-    const saved = storage.get(key);
-    const endpoint = (window.SAADI_CONFIG?.newsletterEndpoint || '').trim();
-    const fallbackEmail = (window.SAADI_CONFIG?.newsletterFallbackEmail || 'info@saadi-institute.com').trim();
-    const newsletterEnabled = window.SAADI_CONFIG?.newsletterEnabled === true;
-    const endpointPlaceholder = !endpoint || endpoint.includes('XXXXXXXX');
-    const placeholderMode = !newsletterEnabled || endpointPlaceholder;
-    if (saved && emailInput) emailInput.value = saved;
-    if (emailFallback) {
-      emailFallback.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(`Newsletter updates (${(current.lang || 'en').toUpperCase()})`)}`;
-    }
-
-    if (placeholderMode) {
-      if (message) message.textContent = langPack.newsletterSoon;
-      if (submitButton) submitButton.disabled = true;
-      if (emailInput) emailInput.disabled = true;
-      if (consent) consent.disabled = true;
-      if (saveCheck) saveCheck.disabled = true;
-    } else {
-      if (submitButton) submitButton.disabled = false;
-      if (emailInput) emailInput.disabled = false;
-      if (consent) consent.disabled = false;
-      if (saveCheck) saveCheck.disabled = false;
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (placeholderMode) {
-        if (message) message.textContent = langPack.newsletterSoon;
-        return;
-      }
-      const email = (emailInput?.value || '').trim();
-      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
-        if (message) message.textContent = langPack.invalidEmail;
-        return;
-      }
-      if (!consent || !consent.checked) {
-        if (message) message.textContent = langPack.newsletterConsent;
-        return;
-      }
-
-      if (saveCheck?.checked) {
-        storage.set(key, email);
-      } else {
-        storage.remove(key);
-      }
-
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ email, lang: current.lang || 'en' })
-        });
-        if (message) message.textContent = res.ok ? langPack.newsletterSubmitted : langPack.newsletterFailed;
-      } catch (_) {
-        if (message) message.textContent = langPack.newsletterFailed;
-      }
-
-      if (emailInput && saveCheck?.checked) {
-        const cached = emailInput.value;
-        form.reset();
-        emailInput.value = cached;
-        if (consent) consent.checked = true;
-      } else {
-        form.reset();
-      }
-    });
-  });
-
   document.querySelectorAll('[data-support-form]').forEach((form) => {
     const notice = form.querySelector('[data-support-notice]');
-    const fallbackEmail = (window.SAADI_CONFIG?.supportFallbackEmail || 'info@saadi-institute.com').trim();
-    const uploadInput = form.querySelector('[data-receipt-upload]');
-    const uploadNotice = form.querySelector('[data-receipt-upload-notice]');
-    const supportEndpoint = (window.SAADI_CONFIG?.supportEndpoint || '').trim();
-    const uploadEnabled = window.SAADI_CONFIG?.receiptUploadEnabled === true && supportEndpoint && !supportEndpoint.includes('XXXXXXXX');
-
-    if (!uploadEnabled) {
-      if (uploadInput) uploadInput.disabled = true;
-      if (uploadNotice) uploadNotice.textContent = langPack.supportUploadSoon;
-    }
+    const fallbackEmail = (form.dataset.fallbackEmail || window.SAADI_CONFIG?.supportFallbackEmail || 'info@saadi-institute.com').trim();
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1004,7 +902,11 @@ document.addEventListener('DOMContentLoaded', () => {
         `${langPack.supportEmailAddress}: ${data.email || ''}`,
         `${langPack.supportEmailMessage}: ${data.message || ''}`,
         '',
-        langPack.supportEmailProof
+        langPack.supportEmailProof,
+        '',
+        `Page URL: ${window.location.href}`,
+        `Timestamp: ${new Date().toISOString()}`,
+        `Language: ${current.lang || document.documentElement.lang || 'en'}`
       ].join('\n'));
       window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
       if (notice) notice.textContent = langPack.supportReady;

@@ -1,0 +1,15 @@
+{
+  "name": "saadi-institute",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qa:serve": "python3 -m http.server 8027",
+    "qa:visual": "playwright test",
+    "qa:visual:update": "playwright test --update-snapshots",
+    "qa:visual:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

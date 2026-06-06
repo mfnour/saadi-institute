@@ -54,16 +54,18 @@ GitHub is private source control for this project. Cloudflare hosts and deploys 
 - Backend form handling is not active until Cloudflare Functions and required secrets are configured.
 
 ## Form setup
-- The static site currently uses email fallbacks and disabled placeholders for unfinished workflows.
+- The static site currently uses mailto fallbacks for contact and support workflows.
+- Newsletter signup is a clean static placeholder with localized mailto links; there is no newsletter form backend.
 - Do not configure a real backend, newsletter provider, upload service, API key, or email service in this static repo yet.
-- Cloudflare Functions may handle forms later, but no Functions secrets or provider credentials are committed here.
 - Future backend notes are documented in `docs/backend-plan.md`.
 - Optional future runtime config can be set before JS loads:
-  - `window.SAADI_CONFIG.newsletterEnabled`
-  - `window.SAADI_CONFIG.newsletterEndpoint`
-  - `window.SAADI_CONFIG.receiptUploadEnabled`
-  - `window.SAADI_CONFIG.supportEndpoint`
-  - `window.SAADI_CONFIG.newsletterFallbackEmail` and `window.SAADI_CONFIG.supportFallbackEmail` for mailto fallback
+  - `window.SAADI_CONFIG.contactFallbackEmail`
+  - `window.SAADI_CONFIG.supportFallbackEmail`
+
+## Visual QA
+- Local responsive visual checks use project-local Playwright tooling.
+- Install dependencies and the Chromium browser once, then run the static server and `npm run qa:visual`.
+- See `docs/visual-qa.md` for the full local workflow and artifact hygiene notes.
 
 ## Hosting And Deployment
 Production canonical domain: `https://saadi-institute.com`.

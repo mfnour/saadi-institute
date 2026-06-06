@@ -98,31 +98,32 @@
       </div>
       <h2>ارسال پیام</h2>
       <p>اگر پیام شما به برنامه‌ای مشخص یا پیشنهادی همکاری مربوط است، بهتر است زبان ترجیحی، گروه مخاطب و بازه زمانی مورد نظر را نیز ذکر کنید.</p>
-      <form class="card" data-contact-form data-fallback-email="info@saadi-institute.com" data-err-required="تکمیل این فیلد الزامی است." data-err-email="ایمیل معتبر وارد کنید." data-success="سپاسگزاریم. پیام شما ارسال شد." data-fail="ارسال پیام ممکن نشد. لطفا مستقیم ایمیل بزنید." data-no-endpoint="مسیر فنی فرم تنظیم نشده است؛ برنامه ایمیل شما باز شد.">
+      <p class="helper-text">با زدن دکمه، پیام شما در برنامه ایمیل دستگاه آماده می‌شود و سپس می‌توانید آن را ارسال کنید.</p>
+      <form class="card" data-contact-form novalidate data-fallback-email="info@saadi-institute.com" data-err-required="تکمیل این فیلد الزامی است." data-err-email="ایمیل معتبر وارد کنید." data-mailto-ready="ایمیل آماده شد. اگر برنامه ایمیل باز نشد، می‌توانید مستقیم به info@saadi-institute.com پیام بفرستید.">
         <div class="grid-2">
           <div class="field">
             <label for="contact-name">نام</label>
             <input id="contact-name" name="name" type="text" required>
-            <small data-error="name"></small>
+            <small data-error="name" aria-live="polite"></small>
           </div>
           <div class="field">
             <label for="contact-email">ایمیل</label>
             <input id="contact-email" name="email" type="email" required>
-            <small data-error="email"></small>
+            <small data-error="email" aria-live="polite"></small>
           </div>
         </div>
         <div class="field">
           <label for="contact-subject">موضوع</label>
           <input id="contact-subject" name="subject" type="text" required>
-          <small data-error="subject"></small>
+          <small data-error="subject" aria-live="polite"></small>
         </div>
         <div class="field">
           <label for="contact-message">پیام</label>
           <textarea id="contact-message" name="message" required></textarea>
-          <small data-error="message"></small>
+          <small data-error="message" aria-live="polite"></small>
         </div>
-        <button class="btn primary" type="submit">ارسال پیام</button>
-        <p class="notice" data-form-notice data-fallback="مسیر فنی فرم فعال نیست. می‌توانید از ایمیل استفاده کنید."></p>
+        <button class="btn primary" type="submit">آماده‌سازی ایمیل</button>
+        <p class="notice" data-form-notice aria-live="polite">اگر برنامه ایمیل باز نشد، لطفاً مستقیم به <a href="mailto:info@saadi-institute.com">info@saadi-institute.com</a> پیام بفرستید.</p>
       </form>
     </div>
   </section>
@@ -140,7 +141,7 @@
     </div>
     <div class="site-footer__meta">
       <p class="site-footer__copyright">© ۲۰۲۶ انستیتو سعدی. همه حقوق محفوظ است.</p>
-      <p class="site-footer__credit">طراحی و توسعه: <a href="https://kamranboroomand.ir" rel="author noopener">کامران برومند</a>.</p>
+      <p class="site-footer__credit">طراحی و توسعه: <a class="site-footer__developer" href="https://kamranboroomand.ir" rel="author noopener"><img src="/assets/icons/razorbill-footer.png" alt="" aria-hidden="true" class="site-footer__developer-icon"><span>کامران برومند</span></a>.</p>
     </div>
     <nav class="footer-links site-footer__links" aria-label="پیوندهای پانوشت">
       <a href="/fa/contact.html">تماس</a>
