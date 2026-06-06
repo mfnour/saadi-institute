@@ -1,6 +1,6 @@
 Approved watercolor image assets
 
-Source files copied from /Users/venus/Downloads and renamed for clarity:
+Source files copied from local design/download working files and renamed for clarity:
 
 - about-trio-saadi-hafez-schiller.png
   Purpose: About page artwork (Saadi, Hafez, Schiller)

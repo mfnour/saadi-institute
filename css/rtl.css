@@ -10,6 +10,9 @@ h1,h2,h3{
 }
 .header-inner{flex-direction:row-reverse;}
 .footer-grid{direction:rtl;}
+.footer-legal,
+.site-footer__meta{text-align:right;}
+.footer-links{justify-content:flex-start;}
 .cta-group{justify-content:flex-start;}
 
 @media (max-width: 520px){

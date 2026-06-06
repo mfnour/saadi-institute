@@ -28,6 +28,19 @@
     .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
     a, button { border: 1px solid #c8b291; border-radius: 999px; background: #fdf8ef; color: #3f3425; padding: .5rem .85rem; text-decoration: none; font: inherit; cursor: pointer; }
     .meta { color: #70675b; }
+    .site-footer { margin-top: 2rem; background: #e8dac4; border-top: 1px solid #d8c7ae; padding: 1.15rem 0; color: #4c4438; }
+    .site-footer .container { width: min(860px, calc(100% - 2rem)); margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: minmax(220px, 1.3fr) minmax(180px, .9fr) minmax(220px, 1fr); gap: .75rem 1.1rem; align-items: start; }
+    .footer-legal { line-height: 1.45; font-size: .9rem; }
+    .site-footer__meta p { margin: 0 0 .25rem; font-size: .9rem; }
+    .site-footer__credit { color: #70675b; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .4rem .75rem; justify-content: flex-end; font-size: .9rem; }
+    .site-footer a { border: 0; border-radius: 0; background: transparent; color: #564834; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer a:focus-visible { outline: 3px solid #b99e79; outline-offset: 2px; }
+    [dir="rtl"] .footer-grid { direction: rtl; }
+    [dir="rtl"] .footer-links { justify-content: flex-start; }
+    @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } .footer-links { justify-content: flex-start; } }
+    @media print { .site-footer { display: none; } }
     @media print { body { background: #fff; } .actions { display: none; } main { width: auto; padding: 0; } article { border: 0; page-break-inside: avoid; } }
   </style>
 </head>
@@ -72,5 +85,28 @@
 <article><h2 lang="fa" dir="rtl">شکوه</h2><p><strong>Umschrift:</strong> shokuh</p><p><strong>Englische Bedeutung:</strong> dignified splendor</p><p><strong>Deutsche Bedeutung:</strong> Würdevolle Pracht</p><p><strong>Kulturelle Notiz:</strong> Shokuh ist Größe mit Maß, nicht laute Zurschaustellung.</p><p lang="fa" dir="rtl"><strong>Beispiel:</strong> شکوه در آرامش نیز هست.</p></article>
 <article><h2 lang="fa" dir="rtl">آرامش</h2><p><strong>Umschrift:</strong> aramesh</p><p><strong>Englische Bedeutung:</strong> calm</p><p><strong>Deutsche Bedeutung:</strong> Ruhe; Gelassenheit</p><p><strong>Kulturelle Notiz:</strong> Aramesh ist Ruhe in Körper und Geist, oft gesucht durch Weisheit und Vertrauen.</p><p lang="fa" dir="rtl"><strong>Beispiel:</strong> آرامش از دل آگاه می‌آید.</p></article>
 </main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-legal site-footer__legal">
+      <strong>Saadi Institute gUG (haftungsbeschränkt)</strong><br>
+      Amtsgericht Charlottenburg (zu HRB 279861 B)<br>
+      Handelsregister: Hardenbergstr. 31, 10623 Berlin<br>
+      Vereinsregister: Amtsgerichtsplatz 1, 14057 Berlin<br>
+      Frankfurter Allee 154<br>
+      10365 Berlin
+    </div>
+    <div class="site-footer__meta">
+      <p class="site-footer__copyright">© 2026 Saadi Institute. Alle Rechte vorbehalten.</p>
+      <p class="site-footer__credit">Entwicklung und Umsetzung: <a href="https://kamranboroomand.ir" rel="author noopener">Kamran Boroomand</a>.</p>
+    </div>
+    <nav class="footer-links site-footer__links" aria-label="Fußzeilennavigation">
+      <a href="/de/contact.html">Kontakt</a>
+      <a href="/de/privacy.html">Datenschutz</a>
+      <a href="/de/accessibility.html">Barrierefreiheit</a>
+      <a href="/de/downloads.html">Downloads</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

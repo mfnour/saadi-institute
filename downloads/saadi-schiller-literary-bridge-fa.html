@@ -28,6 +28,19 @@
     .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
     a, button { border: 1px solid #c8b291; border-radius: 999px; background: #fdf8ef; color: #3f3425; padding: .5rem .85rem; text-decoration: none; font: inherit; cursor: pointer; }
     .meta { color: #70675b; }
+    .site-footer { margin-top: 2rem; background: #e8dac4; border-top: 1px solid #d8c7ae; padding: 1.15rem 0; color: #4c4438; }
+    .site-footer .container { width: min(860px, calc(100% - 2rem)); margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: minmax(220px, 1.3fr) minmax(180px, .9fr) minmax(220px, 1fr); gap: .75rem 1.1rem; align-items: start; }
+    .footer-legal { line-height: 1.45; font-size: .9rem; }
+    .site-footer__meta p { margin: 0 0 .25rem; font-size: .9rem; }
+    .site-footer__credit { color: #70675b; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .4rem .75rem; justify-content: flex-end; font-size: .9rem; }
+    .site-footer a { border: 0; border-radius: 0; background: transparent; color: #564834; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer a:focus-visible { outline: 3px solid #b99e79; outline-offset: 2px; }
+    [dir="rtl"] .footer-grid { direction: rtl; }
+    [dir="rtl"] .footer-links { justify-content: flex-start; }
+    @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } .footer-links { justify-content: flex-start; } }
+    @media print { .site-footer { display: none; } }
     @media print { body { background: #fff; } .actions { display: none; } main { width: auto; padding: 0; } article { border: 0; page-break-inside: avoid; } }
   </style>
 </head>
@@ -52,5 +65,28 @@
 <article><h2>پیشنهاد خواندن</h2><p>سعدی: حکایت‌های برگزیده از گلستان، بخش‌هایی از بوستان، و چند غزل کوتاه. شیلر: شعرها و بالادها، صحنه‌هایی از نمایشنامه‌ها، و بخش‌هایی از نامه‌های تربیت زیبایی‌شناختی انسان. برای چارچوب تطبیقی، دیوان غربی-شرقی گوته نیز سودمند است.</p></article>
 <article><h2>یادداشت پایانی</h2><p>خواندن سعدی و شیلر در کنار هم به یک آموزه واحد نمی‌رسد؛ گفت‌وگویی منظم درباره کرامت، زیبایی، آموزش و مسئولیت میان فرهنگ‌ها می‌سازد.</p></article>
 </main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-legal site-footer__legal">
+      <strong>Saadi Institute gUG (haftungsbeschränkt)</strong><br>
+      Amtsgericht Charlottenburg (zu HRB 279861 B)<br>
+      Handelsregister: Hardenbergstr. 31, 10623 Berlin<br>
+      Vereinsregister: Amtsgerichtsplatz 1, 14057 Berlin<br>
+      Frankfurter Allee 154<br>
+      10365 Berlin
+    </div>
+    <div class="site-footer__meta">
+      <p class="site-footer__copyright">© ۲۰۲۶ انستیتو سعدی. همه حقوق محفوظ است.</p>
+      <p class="site-footer__credit">طراحی و توسعه: <a href="https://kamranboroomand.ir" rel="author noopener">کامران برومند</a>.</p>
+    </div>
+    <nav class="footer-links site-footer__links" aria-label="پیوندهای پانوشت">
+      <a href="/fa/contact.html">تماس</a>
+      <a href="/fa/privacy.html">حریم خصوصی</a>
+      <a href="/fa/accessibility.html">دسترس‌پذیری</a>
+      <a href="/fa/downloads.html">دانلودها</a>
+      <a href="/sitemap.xml">نقشه سایت</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

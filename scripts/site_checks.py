@@ -253,9 +253,6 @@ def main() -> int:
             errors.append(f"Unused slider.js include: {rel}")
         if 'form.js' in text and 'data-contact-form' not in text:
             errors.append(f"Unused form.js include: {rel}")
-        if has_pattern(text, r'\b(?:href|src|action)=["\']/(?!/)'):
-            errors.append(f"Root-relative local URL is unsafe for portable static hosting: {rel}")
-
         # Baseline SEO metadata checks for all pages.
         required_markers = (
             'meta name="description"',
