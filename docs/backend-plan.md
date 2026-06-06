@@ -1,10 +1,10 @@
 # Future Backend Plan
 
-This repository currently ships as a dependency-free static website. The items below are future implementation notes only. They are not active in the current static site, and no backend service, upload handling, email provider, Cloudflare deployment, or API key is configured yet.
+This repository currently ships as a dependency-free static website hosted and deployed through Cloudflare. The items below are future backend implementation notes only. They are not active in the current static site, and no backend service, upload handling, outgoing email provider, Cloudflare Functions form handling, or API key is configured yet.
 
 ## Intended Architecture
 
-- Cloudflare Worker for form handling and server-side validation.
+- Cloudflare Functions or Worker for form handling and server-side validation.
 - Cloudflare R2 for storing payment receipts or payment proof files.
 - Cloudflare Turnstile for spam protection on public forms.
 - Resend or Cloudflare Email Service for outgoing administrative emails.
@@ -37,4 +37,4 @@ This repository currently ships as a dependency-free static website. The items b
 
 The current website uses placeholder flags in `js/main.js`, including `newsletterEnabled`, `newsletterEndpoint`, `receiptUploadEnabled`, and `supportEndpoint`. With the default configuration, newsletter registration and receipt upload stay disabled and users are instructed to contact the institute by email.
 
-Do not add real backend behavior to the static site until the Worker, storage, spam protection, email service, privacy copy, and deployment configuration are implemented and reviewed together.
+Do not add real backend behavior to the static site until Cloudflare Functions or Worker code, storage, spam protection, email service, privacy copy, and required secrets are implemented and reviewed together.

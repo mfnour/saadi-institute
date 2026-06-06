@@ -1,6 +1,8 @@
 # Saadi Institute Static Website
 
-Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting, GitHub Pages, or another static host.
+Dependency-free static website (HTML/CSS/JS only), hosted and deployed through Cloudflare.
+
+GitHub is private source control for this project. Cloudflare hosts and deploys the production site, and STRATO remains the mailbox provider for `info@saadi-institute.com`.
 
 ## Project structure
 - `index.html` root redirect
@@ -42,17 +44,19 @@ Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting,
   - `url`
   - `excerpt`
   - `keywords`
-- Keep URLs site-root-style (e.g. `/fa/events/index.html`); `js/main.js` prefixes them correctly when the site is published under a GitHub Pages project path.
+- Keep URLs site-root-style (e.g. `/fa/events/index.html`); `js/main.js` resolves them against the current deployment path.
 
 ## Privacy-friendly defaults
 - No Google Maps embeds.
 - No analytics/tracking by default.
 - Newsletter registration is placeholder-only; there is currently no server-side newsletter processing.
 - Receipt/payment proof upload is placeholder-only; users are instructed to send proof manually by email.
+- Backend form handling is not active until Cloudflare Functions and required secrets are configured.
 
 ## Form setup
 - The static site currently uses email fallbacks and disabled placeholders for unfinished workflows.
 - Do not configure a real backend, newsletter provider, upload service, API key, or email service in this static repo yet.
+- Cloudflare Functions may handle forms later, but no Functions secrets or provider credentials are committed here.
 - Future backend notes are documented in `docs/backend-plan.md`.
 - Optional future runtime config can be set before JS loads:
   - `window.SAADI_CONFIG.newsletterEnabled`
@@ -61,21 +65,18 @@ Dependency-free static website (HTML/CSS/JS only), deployable on shared hosting,
   - `window.SAADI_CONFIG.supportEndpoint`
   - `window.SAADI_CONFIG.newsletterFallbackEmail` and `window.SAADI_CONFIG.supportFallbackEmail` for mailto fallback
 
-## Deploy (FTP / STRATO)
-1. Upload all files to the web root (`htdocs`/`public_html`).
+## Hosting And Deployment
+Production canonical domain: `https://saadi-institute.com`.
+
+Canonical links, hreflang links, Open Graph URLs, Twitter image URLs, `sitemap.xml`, and the `robots.txt` sitemap reference use the production domain as absolute URLs. Visible site navigation remains relative for static hosting portability.
+
+Public contact email: `info@saadi-institute.com`.
+
+STRATO provides the mailbox for `info@saadi-institute.com`; it does not host or deploy the website. Cloudflare hosts and deploys the static website from the private GitHub source repository.
+
+1. Deploy the static site through Cloudflare.
 2. Ensure `index.html` is in root.
 3. Test `/fa/`, `/de/`, `/en/`, and nested pages like `/fa/news/...`.
-
-## Deploying with GitHub Pages
-1. Push this clean repo to GitHub.
-2. Open repository Settings.
-3. Go to Pages.
-4. Choose "Deploy from a branch."
-5. Select `main` and `/root`.
-6. Save.
-7. Visit the generated GitHub Pages URL.
-
-GitHub Pages may take a few minutes to publish. The HTML links are relative so the site can run under a project URL such as `https://USERNAME.github.io/REPOSITORY/`.
 
 ## Deploy archive hygiene
 - Deploy ZIPs should contain only the static website files needed by the host.
@@ -89,4 +90,4 @@ zip -r saadi-institute-clean.zip saadi-institute \
      "*/cache/*" "*/tmp/*" "*/temp/*"
 ```
 
-- Do not upload the local Git repository or macOS metadata folders to shared hosting.
+- Do not upload the local Git repository or macOS metadata folders in deployment archives.

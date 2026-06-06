@@ -3,5 +3,5 @@ Allow: /
 Disallow: /*/404.html
 Disallow: /*/events/event-template.html
 
-Host: saadi-institute.de
-Sitemap: https://saadi-institute.de/sitemap.xml
+Host: saadi-institute.com
+Sitemap: https://saadi-institute.com/sitemap.xml

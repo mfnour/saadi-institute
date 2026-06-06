@@ -1,10 +1,10 @@
 window.SAADI_CONFIG = {
   newsletterEnabled: false,
   newsletterEndpoint: '',
-  newsletterFallbackEmail: 'info@saadi-institute.de',
+  newsletterFallbackEmail: 'info@saadi-institute.com',
   receiptUploadEnabled: false,
   supportEndpoint: '',
-  supportFallbackEmail: 'info@saadi-institute.de',
+  supportFallbackEmail: 'info@saadi-institute.com',
   ...(window.SAADI_CONFIG || {})
 };
 
@@ -908,7 +908,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const key = `saadi-newsletter-${current.lang || 'en'}`;
     const saved = storage.get(key);
     const endpoint = (window.SAADI_CONFIG?.newsletterEndpoint || '').trim();
-    const fallbackEmail = (window.SAADI_CONFIG?.newsletterFallbackEmail || 'info@saadi-institute.de').trim();
+    const fallbackEmail = (window.SAADI_CONFIG?.newsletterFallbackEmail || 'info@saadi-institute.com').trim();
     const newsletterEnabled = window.SAADI_CONFIG?.newsletterEnabled === true;
     const endpointPlaceholder = !endpoint || endpoint.includes('XXXXXXXX');
     const placeholderMode = !newsletterEnabled || endpointPlaceholder;
@@ -976,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-support-form]').forEach((form) => {
     const notice = form.querySelector('[data-support-notice]');
-    const fallbackEmail = (window.SAADI_CONFIG?.supportFallbackEmail || 'info@saadi-institute.de').trim();
+    const fallbackEmail = (window.SAADI_CONFIG?.supportFallbackEmail || 'info@saadi-institute.com').trim();
     const uploadInput = form.querySelector('[data-receipt-upload]');
     const uploadNotice = form.querySelector('[data-receipt-upload-notice]');
     const supportEndpoint = (window.SAADI_CONFIG?.supportEndpoint || '').trim();
@@ -1099,7 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'VERSION:2.0',
       'PRODID:-//Saadi Institute (gUG)//Updates//EN',
       'BEGIN:VEVENT',
-      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@saadi-institute.de`,
+      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@saadi-institute.com`,
       `DTSTAMP:${dtstamp}`,
       `DTSTART:${dtstart}`,
       `DTEND:${dtend}`,

@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
   const notice = document.querySelector('[data-form-notice]');
-  const fallbackEmail = (form.dataset.fallbackEmail || 'info@saadi-institute.de').trim();
+  const fallbackEmail = (form.dataset.fallbackEmail || 'info@saadi-institute.com').trim();
   const endpoint = (window.SAADI_CONFIG.contactEndpoint || '').trim();
   const placeholder = !endpoint || endpoint.includes('XXXXXXXX');
   if (placeholder && notice) {
