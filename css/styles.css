@@ -42,6 +42,7 @@ ul { padding-inline-start: 1.2rem; }
 a { color: #564834; text-decoration: underline; text-underline-offset: 3px; }
 a:hover { color: #3f3425; }
 img { max-width: 100%; display: block; }
+picture { display: block; }
 
 .container { width: min(var(--max-width), calc(100% - 2rem)); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
@@ -120,6 +121,7 @@ img { max-width: 100%; display: block; }
 
 .hero { position: relative; min-height: 68vh; display: grid; align-items: center; overflow: clip; }
 .hero-bg { position: absolute; inset: 0; }
+.hero-bg picture { width: 100%; height: 100%; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero::before { content: ""; position: absolute; inset: 0; background: #ffffff2b; }
 .hero-content { position: relative; z-index: 1; padding: 7rem 0 5.5rem; max-width: 740px; }
@@ -143,6 +145,7 @@ img { max-width: 100%; display: block; }
 .minimal-icons li::before { content: "•"; color: #876943; position: absolute; inset-inline-start: .85rem; font-size: 1.1rem; top: .55rem; }
 
 .split-feature .split-grid { display: grid; grid-template-columns: minmax(280px, 44%) 1fr; gap: 1.25rem; align-items: stretch; }
+.split-image picture { width: 100%; height: 100%; }
 .split-image img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
 .split-copy { background: #fffdfa; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
 
@@ -170,6 +173,7 @@ img { max-width: 100%; display: block; }
 
 .contact-banner { position: relative; min-height: 68vh; display: grid; align-items: center; overflow: clip; }
 .contact-banner-bg { position: absolute; inset: 0; }
+.contact-banner-bg picture { width: 100%; height: 100%; }
 .contact-banner-bg img { width: 100%; height: 100%; object-fit: cover; }
 .contact-banner::before { content: ""; position: absolute; inset: 0; background: #ffffff40; }
 .contact-card {
@@ -519,6 +523,10 @@ body.modal-open { overflow: hidden; }
   place-items: center;
   overflow: hidden;
 }
+.media-frame picture {
+  width: 100%;
+  height: 100%;
+}
 .media-frame img {
   width: 100%;
   height: 100%;
@@ -563,6 +571,10 @@ body.modal-open { overflow: hidden; }
 .hero-slider .slide-bg {
   position: absolute;
   inset: 0;
+}
+.hero-slider .slide-bg picture {
+  width: 100%;
+  height: 100%;
 }
 .hero-slider .slide-bg img {
   width: 100%;

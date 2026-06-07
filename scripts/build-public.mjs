@@ -60,6 +60,10 @@ const blockedFileNames = new Set([
   ".dev.vars",
 ]);
 
+const blockedRelativePaths = new Set([
+  "assets/icons/razorbill-footer.png",
+]);
+
 function toDisplayPath(filePath) {
   return path.relative(rootDir, filePath).split(path.sep).join("/");
 }
@@ -80,8 +84,13 @@ function isDeployablePath(sourcePath) {
     return true;
   }
 
+  const normalizedRelative = relative.split(path.sep).join("/");
   const parts = relative.split(path.sep);
   const basename = parts.at(-1);
+
+  if (blockedRelativePaths.has(normalizedRelative)) {
+    return false;
+  }
 
   if (parts.some((part) => blockedPathParts.has(part))) {
     return false;

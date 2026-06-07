@@ -38,6 +38,8 @@ test("copies only deployable website assets into public", async () => {
     await writeFixtureFile(root, "language.html", "<h1>Language</h1>");
     await writeFixtureFile(root, "fa/index.html", "<h1>FA</h1>");
     await writeFixtureFile(root, "assets/logo.svg", "<svg></svg>");
+    await writeFixtureFile(root, "assets/icons/razorbill-footer.png", "raw icon export");
+    await writeFixtureFile(root, "assets/icons/razorbill-footer-64.webp", "optimized icon");
     await writeFixtureFile(root, "js/main.js", "console.log('site');");
     await writeFixtureFile(root, "docs/notes.md", "private notes");
     await writeFixtureFile(root, "scripts/tool.js", "console.log('local');");
@@ -56,6 +58,8 @@ test("copies only deployable website assets into public", async () => {
     assert.equal(await readFile(path.join(root, "public/index.html"), "utf8"), "<h1>Saadi</h1>");
     assert.equal(await readFile(path.join(root, "public/fa/index.html"), "utf8"), "<h1>FA</h1>");
     assert.equal(await readFile(path.join(root, "public/assets/logo.svg"), "utf8"), "<svg></svg>");
+    assert.equal(await readFile(path.join(root, "public/assets/icons/razorbill-footer-64.webp"), "utf8"), "optimized icon");
+    await assert.rejects(stat(path.join(root, "public/assets/icons/razorbill-footer.png")));
     await assert.rejects(stat(path.join(root, "public/node_modules")));
     await assert.rejects(stat(path.join(root, "public/.git")));
     await assert.rejects(stat(path.join(root, "public/.github")));
@@ -67,7 +71,7 @@ test("copies only deployable website assets into public", async () => {
     await assert.rejects(stat(path.join(root, "public/.DS_Store")));
     await assert.rejects(stat(path.join(root, "public/local.zip")));
     assert.match(result.stdout, /Copied:/);
-    assert.match(result.stdout, /Total public files: 5/);
+    assert.match(result.stdout, /Total public files: 6/);
     assert.match(result.stdout, /Largest public file:/);
   } finally {
     await rm(root, { recursive: true, force: true });

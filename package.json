@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "build:public": "node scripts/build-public.mjs",
-    "deploy": "wrangler deploy",
-    "preview": "wrangler dev",
+    "deploy": "npm run build:public && wrangler deploy",
+    "preview": "npm run build:public && wrangler dev",
     "qa:static": "python3 scripts/site_checks.py && node --check js/main.js && node --check js/form.js && node --check js/slider.js",
+    "qa:images": "node scripts/audit-images.mjs",
     "qa:serve": "python3 -m http.server 8027",
     "qa:visual": "playwright test",
     "qa:visual:update": "playwright test --update-snapshots",
     "qa:visual:headed": "playwright test --headed",
-    "test:build-public": "node --test scripts/build-public.test.mjs"
+    "test:build-public": "node --test scripts/build-public.test.mjs",
+    "test:audit-images": "node --test scripts/audit-images.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",

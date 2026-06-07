@@ -67,6 +67,12 @@ GitHub is private source control for this project. Cloudflare hosts and deploys 
 - Install dependencies and the Chromium browser once, then run the static server and `npm run qa:visual`.
 - See `docs/visual-qa.md` for the full local workflow and artifact hygiene notes.
 
+## Image Performance
+- Generated artwork should have WebP versions, with PNG originals kept only when they are needed as fallbacks.
+- Tiny icons must use small source assets, not raw design exports scaled down in CSS.
+- Run `npm run qa:images` before deployment.
+- Do not deploy raw design exports when optimized variants exist.
+
 ## Hosting And Deployment
 Production canonical domain: `https://saadi-institute.com`.
 
@@ -78,19 +84,22 @@ STRATO provides the mailbox for `info@saadi-institute.com`; it does not host or 
 
 Do not deploy the repository root. Wrangler is configured to deploy `./public` only, and `public/` is rebuilt from an allowlist of static website assets.
 
-Before deployment, run:
+Cloudflare must run the npm deploy script:
 
 ```bash
-npm run build:public
-```
-
-Cloudflare build settings should use:
-
-```bash
-npm ci
-npm run build:public
 npm run deploy
 ```
+
+Do not set the Cloudflare deploy command to `npx wrangler deploy`; that skips the public build step and fails when `public/` has not been generated. `npm run deploy` first runs `npm run build:public` and then runs `wrangler deploy`.
+
+Recommended Cloudflare settings:
+
+```bash
+Install command: npm ci
+Deploy command: npm run deploy
+```
+
+If Cloudflare exposes a separate build command field, it can be `npm run build:public`, but the deploy command should preferably remain `npm run deploy`.
 
 1. Deploy the static site through Cloudflare.
 2. Ensure `public/index.html` exists after `npm run build:public`.

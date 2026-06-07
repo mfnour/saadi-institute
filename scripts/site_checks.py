@@ -118,13 +118,34 @@ class LinkParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.links: list[str] = []
+        self.media: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag != 'a':
-            return
-        for k, v in attrs:
-            if k == 'href' and v:
-                self.links.append(v)
+        attr_map = {k: v for k, v in attrs if v}
+
+        if tag == 'a':
+            href = attr_map.get('href')
+            if href:
+                self.links.append(href)
+
+        if tag == 'img':
+            src = attr_map.get('src')
+            if src:
+                self.media.append(src)
+
+        if tag == 'source':
+            srcset = attr_map.get('srcset')
+            if srcset:
+                self.media.extend(parse_srcset(srcset))
+
+
+def parse_srcset(srcset: str) -> list[str]:
+    refs: list[str] = []
+    for candidate in srcset.split(','):
+        ref = candidate.strip().split(None, 1)[0]
+        if ref:
+            refs.append(ref)
+    return refs
 
 
 def is_local_link(href: str) -> bool:
@@ -297,10 +318,12 @@ def main() -> int:
                 errors.append(f"Footer developer link missing class: {rel}")
             if 'class="site-footer__developer-icon"' not in text:
                 errors.append(f"Footer developer icon missing: {rel}")
-            if 'src="/assets/icons/razorbill-footer.png"' not in text:
-                errors.append(f"Footer Razorbill icon must use root asset path: {rel}")
+            if 'src="/assets/icons/razorbill-footer-64.webp"' not in text:
+                errors.append(f"Footer Razorbill icon must use optimized root asset path: {rel}")
             if 'alt="" aria-hidden="true"' not in text:
                 errors.append(f"Footer decorative icon missing empty alt/aria-hidden: {rel}")
+            if 'width="64" height="64"' not in text:
+                errors.append(f"Footer decorative icon missing intrinsic size: {rel}")
             if re.search(r'<a[^>]*class="site-footer__developer"[^>]*target="_blank"', text, flags=re.IGNORECASE):
                 errors.append(f"Footer developer link should not open a new tab: {rel}")
 
@@ -332,6 +355,13 @@ def main() -> int:
             target = resolve_target(file_path, href)
             if not target_exists(target):
                 errors.append(f"Broken link in {rel}: {href}")
+
+        for src in parser.media:
+            if not is_local_link(src):
+                continue
+            target = resolve_target(file_path, src)
+            if not target.exists():
+                errors.append(f"Broken media reference in {rel}: {src}")
 
     for path in all_files:
         if path.suffix.lower() not in TEXT_SUFFIXES:
