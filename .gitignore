@@ -3,10 +3,16 @@
 __MACOSX/
 *.zip
 node_modules/
+public/
 test-results/
 playwright-report/
 playwright/.cache/
 screenshots/
+coverage/
+.wrangler/
+.dev.vars
+.env
+.env.*
 *.webm
 *.trace.zip
 vendor/

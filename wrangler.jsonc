@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saadi-institute",
+  "compatibility_date": "2026-06-06",
+  "assets": {
+    "directory": "./public"
+  },
+  "observability": {
+    "enabled": false
+  }
+}

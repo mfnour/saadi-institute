@@ -74,10 +74,26 @@ Canonical links, hreflang links, Open Graph URLs, Twitter image URLs, `sitemap.x
 
 Public contact email: `info@saadi-institute.com`.
 
-STRATO provides the mailbox for `info@saadi-institute.com`; it does not host or deploy the website. Cloudflare hosts and deploys the static website from the private GitHub source repository.
+STRATO provides the mailbox for `info@saadi-institute.com`; it does not host or deploy the website. GitHub is source control only. Cloudflare hosts and deploys the static website from the private GitHub source repository.
+
+Do not deploy the repository root. Wrangler is configured to deploy `./public` only, and `public/` is rebuilt from an allowlist of static website assets.
+
+Before deployment, run:
+
+```bash
+npm run build:public
+```
+
+Cloudflare build settings should use:
+
+```bash
+npm ci
+npm run build:public
+npm run deploy
+```
 
 1. Deploy the static site through Cloudflare.
-2. Ensure `index.html` is in root.
+2. Ensure `public/index.html` exists after `npm run build:public`.
 3. Test `/fa/`, `/de/`, `/en/`, and nested pages like `/fa/news/...`.
 
 ## Deploy archive hygiene

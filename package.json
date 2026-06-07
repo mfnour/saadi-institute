@@ -4,12 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:public": "node scripts/build-public.mjs",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev",
+    "qa:static": "python3 scripts/site_checks.py && node --check js/main.js && node --check js/form.js && node --check js/slider.js",
     "qa:serve": "python3 -m http.server 8027",
     "qa:visual": "playwright test",
     "qa:visual:update": "playwright test --update-snapshots",
-    "qa:visual:headed": "playwright test --headed"
+    "qa:visual:headed": "playwright test --headed",
+    "test:build-public": "node --test scripts/build-public.test.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.1"
+    "@playwright/test": "^1.56.1",
+    "wrangler": "^4.34.0"
   }
 }
