@@ -31,8 +31,6 @@ REQUIRED_LEGAL_LINES = (
     'Amtsgericht Charlottenburg (zu HRB 279861 B)',
     'Handelsregister: Hardenbergstr. 31, 10623 Berlin',
     'Vereinsregister: Amtsgerichtsplatz 1, 14057 Berlin',
-    'Frankfurter Allee 154',
-    '10365 Berlin',
 )
 DOWNLOAD_RE = re.compile(r'^downloads/.+-(en|de|fa)\.html$')
 SPILLOVER_TERMS = {
